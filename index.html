@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="only light" />
     <title>Jorczak Surname — Origin, Meaning &amp; Family History</title>
     <meta
       name="description"
@@ -113,6 +114,8 @@
 
       html {
         scroll-behavior: smooth;
+        color-scheme: only light;
+        background-color: var(--cream);
       }
 
       body {
@@ -668,7 +671,7 @@
 
       /* ─── ⑦ FAMILY TREE ─────────────────────────────────────── */
       #family-tree {
-        background: var(--parchment);
+        background-color: var(--parchment);
         color: var(--ink);
       }
       #family-tree h2 {
@@ -681,6 +684,7 @@
       #tree-container {
         margin-top: 2.5rem;
         width: 100%;
+        background-color: var(--parchment);
       }
 
       /* ── Lists ──────────────────────────────────────────────── */
@@ -764,7 +768,7 @@
 
       /* ── Person card ─────────────────────────────────────────── */
       .ftree-card {
-        background: rgba(255, 255, 255, 0.55);
+        background: #faf7f1;
         border: 1px solid rgba(26, 58, 42, 0.16);
         border-radius: 4px;
         padding: 0.42rem 2rem 1.15rem 0.9rem;
@@ -786,7 +790,7 @@
 
       /* Spouse card: muted, dashed, no accent bar */
       .ftree-spouse-card {
-        background: rgba(255, 255, 255, 0.25);
+        background: #f7f2e8;
         border-style: dashed;
         border-color: rgba(26, 58, 42, 0.12);
       }
@@ -1127,6 +1131,7 @@
         }
         #tree-container {
           overflow-x: auto;
+          background-color: var(--parchment);
         }
         .ftree-toggle,
         .ftree-leaf,
