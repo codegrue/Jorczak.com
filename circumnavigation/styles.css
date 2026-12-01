@@ -72,6 +72,11 @@ body {
     auto;
   background-attachment: fixed;
 }
+@media (max-width: 700px), (pointer: coarse) {
+  body {
+    background-attachment: scroll;
+  }
+}
 
 /* very faint fixed compass-line rhumb pattern across the whole page */
 body::before {
@@ -1099,6 +1104,7 @@ h1 em {
 .cf-bar:hover {
   filter: brightness(1.1);
 }
+.cf-bar.is-selected::after,
 .cf-bar:hover::after {
   content: attr(data-tip);
   position: absolute;
@@ -1133,6 +1139,14 @@ h1 em {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
+}
+.cf-readout {
+  margin-top: 12px;
+  min-height: 1.4em;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink);
 }
 .cf-legend {
   display: flex;
@@ -1356,6 +1370,7 @@ footer {
   overflow: hidden;
   cursor: default;
   user-select: none;
+  touch-action: none;
 }
 .world-map-svg:active {
   cursor: default;
@@ -1456,8 +1471,20 @@ footer {
 .map-zoom-label-minus {
   margin-bottom: -2px;
 }
-.world-map:hover .map-zoom-controls {
+.world-map:hover .map-zoom-controls,
+.world-map:focus-within .map-zoom-controls {
   opacity: 0.95;
+}
+@media (hover: none), (pointer: coarse) {
+  .map-zoom-controls {
+    opacity: 1;
+  }
+  .map-toggle button,
+  .map-zoom-reset {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
 }
 .map-zoom-controls:hover {
   opacity: 1 !important;
@@ -2524,6 +2551,40 @@ body.route-mode .budget-link-section {
   filter: drop-shadow(0 0 4px rgba(184, 147, 46, 0.8));
 }
 
+.tl3-sub-narrow {
+  display: none;
+}
+.tl3-stack {
+  display: none;
+}
+.tl3-stack-card {
+  background: var(--paper-soft);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--accent, var(--jade));
+  border-radius: 3px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tl3-stack-kicker,
+.tl3-stack-course,
+.tl3-stack-meta {
+  font-family: "EB Garamond", serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-body);
+  line-height: 1.4;
+}
+.tl3-stack-stop {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
@@ -2545,9 +2606,106 @@ body.route-mode .budget-link-section {
     font-size: 19px;
   }
 }
+@media (max-width: 700px) {
+  .tl3-grid {
+    display: none;
+  }
+  .tl3-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .tl3-sub-wide {
+    display: none;
+  }
+  .tl3-sub-narrow {
+    display: inline;
+  }
+  .map-zoom-controls {
+    top: auto;
+    bottom: 16px;
+    right: 12px;
+    opacity: 1;
+  }
+}
 @media (max-width: 600px) {
   .tiles {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+  }
+  .tile,
+  .tile.main {
+    padding: 14px 16px 12px;
+  }
+  .t-lbl {
+    letter-spacing: 0.08em;
+  }
+  .month-subtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mtab {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+  .cat-head {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .cat-name {
+    flex: 1 1 calc(100% - 64px);
+    min-width: 0;
+  }
+  .cat-subtotal {
+    white-space: normal;
+  }
+  .items thead {
+    display: none;
+  }
+  .items,
+  .items tbody,
+  .items tr,
+  .items td {
+    display: block;
+    width: 100%;
+  }
+  .items tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 10px;
+    padding: 12px 14px;
+    border-bottom: 1px dotted var(--rule);
+  }
+  .items td {
+    border: none;
+    padding: 0;
+    text-align: left;
+  }
+  .items td:first-child {
+    grid-column: 1 / -1;
+  }
+  .items td.col-lo::before,
+  .items td.col-mid::before,
+  .items td.col-hi::before {
+    display: block;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--ink-faded);
+  }
+  .items td.col-lo::before {
+    content: "Low";
+  }
+  .items td.col-mid::before {
+    content: "Mid";
+  }
+  .items td.col-hi::before {
+    content: "High";
   }
   .month-total {
     font-size: 30px;
