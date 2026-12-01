@@ -683,83 +683,70 @@
         width: 100%;
       }
 
-      /* ── Lists ──────────────────────────────────────────────── */
-      .ftree-list,
-      .ftree-children {
+      /* ── Ancestor breadcrumb ─────────────────────────────────── */
+      .ftree-crumbs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.15rem 0.4rem;
+        margin: 0 0 0.9rem;
+        padding: 0;
+        list-style: none;
+      }
+      .ftree-crumb-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-width: 0;
+      }
+      .ftree-crumb {
+        appearance: none;
+        background: none;
+        border: none;
+        padding: 0.45rem 0;
+        min-height: 44px;
+        font-family: "EB Garamond", serif;
+        font-size: 1rem;
+        line-height: 1.3;
+        color: var(--crimson);
+        cursor: pointer;
+        text-align: left;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+        text-decoration-thickness: 1px;
+      }
+      .ftree-crumb:hover,
+      .ftree-crumb:focus-visible {
+        color: var(--green);
+        outline: none;
+      }
+      .ftree-crumb[aria-current="page"] {
+        font-family: "Playfair Display", serif;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--ink);
+        cursor: default;
+        text-decoration: none;
+      }
+      .ftree-crumb-sep {
+        color: rgba(26, 58, 42, 0.35);
+        font-family: "EB Garamond", serif;
+      }
+
+      /* ── One generation of sibling cards ─────────────────────── */
+      .ftree-batch {
         list-style: none;
         padding: 0;
         margin: 0;
-      }
-      .ftree-list,
-      .ftree-children {
-        padding-left: 0.9rem;
-        margin-left: 0.95rem;
-        border-left: 1px solid rgba(26, 58, 42, 0.18);
-      }
-
-      /* Horizontal connector from left-border to each row */
-      .ftree-list > .ftree-node,
-      .ftree-children > .ftree-node {
-        position: relative;
-      }
-      .ftree-list > .ftree-node::before,
-      .ftree-children > .ftree-node::before {
-        content: "";
-        position: absolute;
-        left: -0.9rem;
-        top: 1.05rem;
-        width: 0.65rem;
-        border-top: 1px solid rgba(26, 58, 42, 0.18);
-      }
-
-      /* ── Row ────────────────────────────────────────────────── */
-      .ftree-row {
         display: flex;
-        align-items: stretch;
-        gap: 0.4rem;
-        padding: 0.22rem 0;
-        flex-wrap: wrap;
+        flex-direction: column;
+        gap: 0.65rem;
       }
-
-      /* ── [+]/[−] Toggle button ──────────────────────────────── */
-      .ftree-toggle {
-        width: 1rem;
-        height: 1rem;
-        flex-shrink: 0;
-        align-self: flex-start;
-        margin-top: 0.52rem;
-        background: rgba(26, 58, 42, 0.07);
-        border: 1px solid rgba(26, 58, 42, 0.25);
-        border-radius: 2px;
-        color: var(--green);
-        cursor: pointer;
-        font-size: 0.72rem;
-        font-weight: 700;
-        font-family: monospace;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        line-height: 1;
-        transition: background 0.15s;
-        user-select: none;
-      }
-      .ftree-toggle:hover {
-        background: rgba(26, 58, 42, 0.14);
-      }
-
-      /* Leaf indent spacer */
-      .ftree-leaf {
-        width: 1rem;
-        flex-shrink: 0;
-        align-self: flex-start;
-        margin-top: 0.55rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        color: rgba(26, 58, 42, 0.2);
-        font-size: 0.85rem;
-        line-height: 1;
+      .ftree-empty {
+        margin: 0.4rem 0 0;
+        font-family: "EB Garamond", serif;
+        font-style: italic;
+        color: rgba(26, 58, 42, 0.5);
       }
 
       /* ── Person card ─────────────────────────────────────────── */
@@ -767,11 +754,22 @@
         background: rgba(255, 255, 255, 0.55);
         border: 1px solid rgba(26, 58, 42, 0.16);
         border-radius: 4px;
-        padding: 0.42rem 2rem 1.15rem 0.9rem;
+        padding: 0.7rem 2.4rem 0.75rem 0.9rem;
+        width: 100%;
         position: relative;
+        text-align: left;
         transition:
           background 0.2s,
           border-color 0.2s;
+      }
+      .ftree-card.is-openable {
+        cursor: pointer;
+      }
+      .ftree-card.is-openable:hover,
+      .ftree-card.is-openable:focus-visible {
+        background: rgba(255, 255, 255, 0.82);
+        border-color: rgba(26, 58, 42, 0.4);
+        outline: none;
       }
       .ftree-card::before {
         content: "";
@@ -859,16 +857,21 @@
         opacity: 1;
         border-color: var(--crimson);
       }
-      .ftree-card-descendants {
-        position: absolute;
-        right: 0.55rem;
-        bottom: 0.34rem;
+      .ftree-card-spouse {
+        margin-top: 0.28rem;
         font-family: "EB Garamond", serif;
-        font-size: 0.68rem;
-        color: rgba(26, 58, 42, 0.56);
+        font-size: 0.78rem;
         font-style: italic;
-        line-height: 1;
-        pointer-events: none;
+        color: var(--ink-muted);
+        line-height: 1.4;
+      }
+      .ftree-card-counts {
+        margin-top: 0.45rem;
+        font-family: "EB Garamond", serif;
+        font-size: 0.78rem;
+        letter-spacing: 0.02em;
+        color: rgba(26, 58, 42, 0.62);
+        line-height: 1.35;
       }
       .ftree-card-extlink {
         position: absolute;
@@ -902,21 +905,7 @@
         pointer-events: none;
       }
 
-      /* Spouse group: sep + spouse card as a unit */
-      .ftree-spouse-group {
-        display: contents; /* transparent in the flex row by default */
-      }
-
-      /* "m." / "div." separator between cards */
-      .ftree-sep {
-        font-family: "EB Garamond", serif;
-        font-size: 0.7rem;
-        color: rgba(26, 58, 42, 0.38);
-        flex-shrink: 0;
-        margin-top: 0.65rem;
-      }
-
-      /* ── Toolbar (search + expand/collapse) ─────────────────── */
+      /* ── Toolbar (search) ───────────────────────────────────── */
       .ftree-toolbar {
         display: flex;
         align-items: center;
@@ -928,7 +917,8 @@
       .ftree-search-wrap {
         display: flex;
         align-items: center;
-        gap: 0.55rem;
+        flex-wrap: wrap;
+        gap: 0.45rem 0.55rem;
         flex: 1;
         min-width: 160px;
       }
@@ -942,6 +932,7 @@
       }
       .ftree-search {
         flex: 1;
+        min-width: 9rem;
         background: rgba(255, 255, 255, 0.6);
         border: 1px solid rgba(26, 58, 42, 0.2);
         border-radius: 3px;
@@ -958,12 +949,34 @@
       .ftree-search::placeholder {
         color: rgba(26, 58, 42, 0.3);
       }
+      .ftree-search-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .ftree-search-nav[hidden] {
+        display: none;
+      }
+      .ftree-search-step {
+        min-height: 44px;
+        padding: 0 0.75rem;
+      }
+      .ftree-search-step:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .ftree-search-step:disabled:hover {
+        background: transparent;
+        border-color: rgba(26, 58, 42, 0.22);
+      }
       .ftree-match-count {
         font-family: "EB Garamond", serif;
-        font-size: 0.72rem;
+        font-size: 0.78rem;
         font-style: italic;
-        color: rgba(26, 58, 42, 0.38);
+        color: rgba(26, 58, 42, 0.55);
         white-space: nowrap;
+        min-width: 4.2rem;
+        text-align: center;
       }
       .ftree-toolbar-btns {
         display: flex;
@@ -971,9 +984,6 @@
         align-items: center;
       }
       .ftree-toolbar-btns .ftree-btn-suggest {
-        margin-left: 0.6rem;
-        padding-left: 0.9rem;
-        border-left: 1px solid rgba(26, 58, 42, 0.15);
         color: rgba(26, 58, 42, 0.45);
       }
       .ftree-toolbar-btns .ftree-btn-suggest:hover {
@@ -1115,28 +1125,9 @@
           flex-basis: 100%;
           text-align: left;
         }
-        .ftree-list,
-        .ftree-children {
-          padding-left: 0.35rem;
-          margin-left: 0.35rem;
-        }
-        .ftree-list > .ftree-node::before,
-        .ftree-children > .ftree-node::before {
-          left: -0.35rem;
-          width: 0.3rem;
-        }
-        #tree-container {
-          overflow-x: auto;
-        }
-        .ftree-toggle,
-        .ftree-leaf,
         .ftree-card-extlink {
           width: 44px;
           height: 44px;
-        }
-        .ftree-toggle,
-        .ftree-leaf {
-          margin-top: 0.15rem;
         }
         .ftree-card {
           padding-right: 3rem;
@@ -1147,23 +1138,6 @@
         }
       }
 
-      @media (max-width: 600px) {
-        /* Spouse groups wrap to their own line below the primary card */
-        .ftree-row {
-          flex-wrap: wrap;
-        }
-        .ftree-spouse-group {
-          display: flex;
-          align-items: center;
-          gap: 0.4rem;
-          flex-basis: 100%;
-          padding-left: calc(44px + 0.4rem); /* align under the primary card */
-          margin-top: 0.1rem;
-        }
-        .ftree-spouse-group .ftree-sep {
-          margin-top: 0;
-        }
-      }
     </style>
   </head>
   <body>
@@ -1857,11 +1831,12 @@
           </h2>
           <div class="ornament reveal" style="transition-delay: 0.14s">✦</div>
           <p class="reveal" style="transition-delay: 0.18s">
-            Each branch is listed from its earliest known ancestor. Click the
-            <strong>+</strong> beside any person to expand their children, or
-            use <em>Expand All</em> to reveal the full tree at once. Search by
-            name to highlight a match and automatically open the path to that
-            person.
+            The tree shows one generation at a time, starting with the known
+            branches. Choose a card to replace it with that person's children.
+            The line above the cards is the chain of ancestors. Choose a name
+            there to step back. Each card shows how many children that person
+            had, and how many descendants in total. Search by name, then use
+            Previous and Next to step through each match.
           </p>
         </div>
         <div class="container">
@@ -2197,8 +2172,58 @@
           return descendantCountCache[personId];
         }
 
-        // Build a card for one person (primary or spouse)
-        function makeCard(p, isSpouse, isUnknown) {
+        function childIds(personId) {
+          return (childrenMap[personId] || []).slice().sort(function (a, b) {
+            return comparePeopleByBirth(peopleMap[a], peopleMap[b]);
+          });
+        }
+
+        function countWord(n, singular, plural) {
+          return n + " " + (n === 1 ? singular : plural);
+        }
+
+        // Ancestors from the branch root down to this person.
+        function ancestorChain(personId) {
+          var chain = [];
+          var seen = {};
+          var id = personId;
+          while (id && peopleMap[id] && !seen[id]) {
+            seen[id] = true;
+            chain.unshift(id);
+            var parents = parentsMap[id] || [];
+            id = parents.length ? parents[0] : null;
+          }
+          return chain;
+        }
+
+        function spouseLines(personId) {
+          return (spousesMap[personId] || [])
+            .slice()
+            .sort(function (a, b) {
+              return (
+                (a.status === "divorced" ? 1 : 0) -
+                (b.status === "divorced" ? 1 : 0)
+              );
+            })
+            .map(function (s) {
+              var sp = peopleMap[s.id];
+              if (!sp) return "";
+              var label = s.status === "divorced" ? "div." : "m.";
+              var maiden = sp.maidenName
+                ? ", <em>n\u00e9e</em> " + sp.maidenName
+                : "";
+              return label + "\u00a0" + sp.name + maiden;
+            })
+            .filter(Boolean)
+            .join("<br>");
+        }
+
+        // One sibling (or branch root) card. Choosing it opens that person's children.
+        function makeCard(p, isMatch) {
+          var isUnknown = p.id.indexOf("unknown") !== -1;
+          var kids = childIds(p.id).length;
+          var descendants = getDescendantCount(p.id);
+          var openable = kids > 0;
           var lines = [];
           if (p.maidenName)
             lines.push("<em>n\u00e9e</em>\u00a0" + p.maidenName);
@@ -2214,42 +2239,11 @@
           if (dates && ageText) dates += " (" + ageText + ")";
           if (dates) lines.push(dates);
           if (p.birthplace) lines.push("born:\u00a0" + p.birthplace);
-          if (!isSpouse && p.location)
-            lines.push("resided:\u00a0" + p.location);
-          if (!isSpouse && p.bio)
+          if (p.location) lines.push("resided:\u00a0" + p.location);
+          if (p.bio)
             lines.push('<span class="ftree-card-bio">' + p.bio + "</span>");
           var det = lines.join("<br>");
-
-          var cls =
-            "ftree-card" +
-            (isSpouse ? " ftree-spouse-card" : "") +
-            (p.death ? " is-deceased" : "") +
-            (isUnknown && !isSpouse ? " is-unknown" : "");
-
-          var lnk =
-            p.link && !isSpouse
-              ? '<a href="' +
-                p.link +
-                '" target="_blank" rel="noopener"' +
-                ' class="ftree-card-link" onclick="event.stopPropagation()">\u2197 biography</a>'
-              : "";
-
-          var fsLink = p.familySearchUrl
-            ? '<a href="' +
-              p.familySearchUrl +
-              '" target="_blank" rel="noopener"' +
-              ' class="ftree-card-extlink" onclick="event.stopPropagation()"' +
-              ' aria-label="Open FamilySearch record for ' +
-              p.name +
-              '"' +
-              ' title="Open FamilySearch record">' +
-              '<svg viewBox="0 0 16 16" aria-hidden="true">' +
-              '<path d="M6 3h7v7"></path>' +
-              '<path d="M13 3L5 11"></path>' +
-              '<path d="M13 9v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3"></path>' +
-              "</svg>" +
-              "</a>"
-            : "";
+          var spouses = spouseLines(p.id);
 
           var displayName;
           if (p.nickname) {
@@ -2266,100 +2260,68 @@
             displayName = p.name;
           }
 
-          var descendantCount = getDescendantCount(p.id);
+          var lnk = p.link
+            ? '<a href="' +
+              p.link +
+              '" target="_blank" rel="noopener"' +
+              ' class="ftree-card-link">\u2197 biography</a>'
+            : "";
+
+          var fsLink = p.familySearchUrl
+            ? '<a href="' +
+              p.familySearchUrl +
+              '" target="_blank" rel="noopener"' +
+              ' class="ftree-card-extlink"' +
+              ' aria-label="Open FamilySearch record for ' +
+              p.name +
+              '"' +
+              ' title="Open FamilySearch record">' +
+              '<svg viewBox="0 0 16 16" aria-hidden="true">' +
+              '<path d="M6 3h7v7"></path>' +
+              '<path d="M13 3L5 11"></path>' +
+              '<path d="M13 9v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3"></path>' +
+              "</svg>" +
+              "</a>"
+            : "";
+
+          var childLabel = countWord(kids, "child", "children");
+          var descendantLabel = countWord(
+            descendants,
+            "descendant",
+            "descendants",
+          );
 
           return (
-            '<div class="' +
-            cls +
-            '">' +
+            '<div class="ftree-card' +
+            (openable ? " is-openable" : "") +
+            (isMatch ? " is-match" : "") +
+            (p.death ? " is-deceased" : "") +
+            (isUnknown ? " is-unknown" : "") +
+            '" data-pid="' +
+            p.id +
+            '"' +
+            (openable
+              ? ' role="button" tabindex="0" aria-label="Show children of ' +
+                p.name +
+                '"'
+              : "") +
+            ">" +
             fsLink +
             '<div class="ftree-card-name">' +
             displayName +
             "</div>" +
             (det ? '<div class="ftree-card-detail">' + det + "</div>" : "") +
+            (spouses
+              ? '<div class="ftree-card-spouse">' + spouses + "</div>"
+              : "") +
             lnk +
-            '<div class="ftree-card-descendants" aria-label="' +
-            descendantCount +
-            ' total descendants">(' +
-            descendantCount +
-            ")</div>" +
+            '<div class="ftree-card-counts">' +
+            childLabel +
+            " \u00b7 " +
+            descendantLabel +
+            "</div>" +
             "</div>"
           );
-        }
-
-        // Build an explorer-style tree node (and its nested children) as HTML
-        function buildNodeHTML(personId) {
-          var person = peopleMap[personId];
-          if (!person) return "";
-
-          var children = (childrenMap[personId] || [])
-            .slice()
-            .sort(function (a, b) {
-              return comparePeopleByBirth(peopleMap[a], peopleMap[b]);
-            });
-          var spouses = spousesMap[personId] || [];
-          var hasKids = children.length > 0;
-          var isUnknown = personId.indexOf("unknown") !== -1;
-          var isDeceased = !!person.death;
-          var uid = "ftn-" + personId.replace(/[^a-z0-9]/gi, "-");
-
-          var h =
-            '<li class="ftree-node' +
-            (isDeceased ? " is-deceased" : "") +
-            '" data-pid="' +
-            personId +
-            '">';
-          h += '<div class="ftree-row">';
-
-          if (hasKids) {
-            h +=
-              '<button class="ftree-toggle" data-target="' +
-              uid +
-              '" aria-expanded="false"' +
-              ' data-name="' +
-              person.name +
-              '"' +
-              ' aria-label="Expand children of ' +
-              person.name +
-              '">+</button>';
-          } else {
-            h += '<span class="ftree-leaf">\u00b7</span>';
-          }
-
-          h += makeCard(person, false, isUnknown);
-
-          spouses
-            .slice()
-            .sort(function (a, b) {
-              return (
-                (a.status === "divorced" ? 1 : 0) -
-                (b.status === "divorced" ? 1 : 0)
-              );
-            })
-            .forEach(function (s) {
-              var sp = peopleMap[s.id];
-              if (!sp) return;
-              h +=
-                '<span class="ftree-spouse-group">' +
-                '<span class="ftree-sep">' +
-                (s.status === "divorced" ? "div." : "m.") +
-                "</span>" +
-                makeCard(sp, true, false) +
-                "</span>";
-            });
-
-          h += "</div>";
-
-          if (hasKids) {
-            h += '<ul class="ftree-children" id="' + uid + '" hidden>';
-            children.forEach(function (cid) {
-              h += buildNodeHTML(cid);
-            });
-            h += "</ul>";
-          }
-
-          h += "</li>";
-          return h;
         }
 
         fetch("./family-tree.json")
@@ -2373,212 +2335,255 @@
             var container = document.getElementById("tree-container");
             container.innerHTML = "";
 
-            // Sort roots by earliest known birth date; unknown births stay at the bottom.
             roots.sort(comparePeopleByBirth);
 
-            // Equalize primary card widths within one UL level to the widest natural size
-            function equalizeLevel(ul) {
-              var cards = [];
-              Array.prototype.forEach.call(ul.children, function (li) {
-                var row = li.querySelector(".ftree-row");
-                if (!row) return;
-                var card = null;
-                Array.prototype.forEach.call(row.children, function (child) {
-                  if (
-                    !card &&
-                    child.classList.contains("ftree-card") &&
-                    !child.classList.contains("ftree-spouse-card")
-                  ) {
-                    card = child;
-                  }
-                });
-                if (card) {
-                  card.style.minWidth = "";
-                  cards.push(card);
-                }
-              });
-              var maxW = cards.reduce(function (m, c) {
-                return Math.max(m, c.offsetWidth);
-              }, 0);
-              if (maxW > 0)
-                cards.forEach(function (c) {
-                  c.style.minWidth = maxW + "px";
-                });
-            }
+            var currentParentId = null;
+            var searchQuery = "";
+            var searchMatches = [];
+            var searchIndex = 0;
 
-            // ── Toolbar ─────────────────────────────────────────────
             var toolbar = document.createElement("div");
             toolbar.className = "ftree-toolbar";
             toolbar.innerHTML =
               '<div class="ftree-search-wrap">' +
               '<label class="ftree-search-label" for="ftree-search-input">Search</label>' +
               '<input class="ftree-search" id="ftree-search-input" type="search" placeholder="Name or nickname\u2026" aria-label="Search family tree">' +
-              '<span class="ftree-match-count"></span>' +
+              '<div class="ftree-search-nav" hidden>' +
+              '<button type="button" class="ftree-btn ftree-search-step" id="ftree-search-prev">Previous</button>' +
+              '<span class="ftree-match-count" aria-live="polite"></span>' +
+              '<button type="button" class="ftree-btn ftree-search-step" id="ftree-search-next">Next</button>' +
+              "</div>" +
               "</div>" +
               '<div class="ftree-toolbar-btns">' +
-              '<button class="ftree-btn" id="ftbtn-expand">Expand All</button>' +
-              '<button class="ftree-btn" id="ftbtn-collapse">Collapse All</button>' +
               '<a class="ftree-btn ftree-btn-suggest" href="mailto:jeff@jorczak.com?subject=Suggested%20Addition%20to%20Jorczak%20Genealogy">Suggest Additions</a>' +
               "</div>";
             container.appendChild(toolbar);
 
-            // ── Tree list ────────────────────────────────────────────
-            var list = document.createElement("ul");
-            list.className = "ftree-list";
-            var htmlParts = [];
-            roots.forEach(function (root) {
-              htmlParts.push(buildNodeHTML(root.id));
-            });
-            list.innerHTML = htmlParts.join("");
-            container.appendChild(list);
-            equalizeLevel(list);
-
-            // ── Expand / Collapse All ────────────────────────────────
-            function expandAll() {
-              container
-                .querySelectorAll(".ftree-children")
-                .forEach(function (ul) {
-                  if (ul.hidden) {
-                    ul.hidden = false;
-                    var btn = container.querySelector(
-                      '[data-target="' + ul.id + '"]',
-                    );
-                    if (btn) {
-                      btn.setAttribute("aria-expanded", "true");
-                      btn.textContent = "\u2212";
-                    }
-                  }
-                });
-              container
-                .querySelectorAll(".ftree-list, .ftree-children")
-                .forEach(equalizeLevel);
-            }
-            function collapseAll() {
-              container
-                .querySelectorAll(".ftree-children")
-                .forEach(function (ul) {
-                  ul.hidden = true;
-                  var btn = container.querySelector(
-                    '[data-target="' + ul.id + '"]',
-                  );
-                  if (btn) {
-                    btn.setAttribute("aria-expanded", "false");
-                    btn.textContent = "+";
-                  }
-                });
-            }
-            document
-              .getElementById("ftbtn-expand")
-              .addEventListener("click", expandAll);
-            document
-              .getElementById("ftbtn-collapse")
-              .addEventListener("click", collapseAll);
-
-            // ── Toggle click (expand/collapse individual node) ───────
-            container.addEventListener("click", function (e) {
-              var btn = e.target.closest
-                ? e.target.closest(".ftree-toggle")
-                : null;
-              if (!btn) return;
-              var targetId = btn.getAttribute("data-target");
-              var childList = document.getElementById(targetId);
-              if (!childList) return;
-              var expanded = btn.getAttribute("aria-expanded") === "true";
-              var name = btn.getAttribute("data-name") || "";
-              btn.setAttribute("aria-expanded", expanded ? "false" : "true");
-              btn.setAttribute(
-                "aria-label",
-                (expanded ? "Expand" : "Collapse") + " children of " + name,
-              );
-              btn.textContent = expanded ? "+" : "\u2212";
-              childList.hidden = expanded;
-              if (!expanded) {
-                equalizeLevel(childList);
-              }
-            });
-
-            // ── Search ───────────────────────────────────────────────
-            function expandPathTo(personId) {
-              var seen = {},
-                queue = (parentsMap[personId] || []).slice();
-              while (queue.length) {
-                var pid = queue.shift();
-                if (seen[pid]) continue;
-                seen[pid] = true;
-                (parentsMap[pid] || []).forEach(function (gp) {
-                  if (!seen[gp]) queue.push(gp);
-                });
-                var uid = "ftn-" + pid.replace(/[^a-z0-9]/gi, "-");
-                var ul = document.getElementById(uid);
-                if (ul && ul.hidden) {
-                  ul.hidden = false;
-                  var tbtn = container.querySelector(
-                    '[data-target="' + uid + '"]',
-                  );
-                  if (tbtn) {
-                    tbtn.setAttribute("aria-expanded", "true");
-                    tbtn.textContent = "\u2212";
-                  }
-                  equalizeLevel(ul);
-                }
-              }
-            }
+            var stage = document.createElement("div");
+            stage.className = "ftree-stage";
+            container.appendChild(stage);
 
             var searchInput = toolbar.querySelector(".ftree-search");
+            var searchNav = toolbar.querySelector(".ftree-search-nav");
             var matchCount = toolbar.querySelector(".ftree-match-count");
-            searchInput.addEventListener("input", function () {
-              var q = this.value.trim().toLowerCase();
-              container
-                .querySelectorAll(".ftree-card.is-match")
-                .forEach(function (el) {
-                  el.classList.remove("is-match");
+            var prevButton = toolbar.querySelector("#ftree-search-prev");
+            var nextButton = toolbar.querySelector("#ftree-search-next");
+
+            function matchingIds(q) {
+              return Object.keys(peopleMap)
+                .filter(function (id) {
+                  var p = peopleMap[id];
+                  return (
+                    p.name.toLowerCase().indexOf(q) !== -1 ||
+                    (p.nickname &&
+                      p.nickname.toLowerCase().indexOf(q) !== -1) ||
+                    (spousesMap[id] &&
+                      spousesMap[id].some(function (s) {
+                        var sp = peopleMap[s.id];
+                        return sp && sp.name.toLowerCase().indexOf(q) !== -1;
+                      }))
+                  );
+                })
+                .sort(function (a, b) {
+                  return comparePeopleByBirth(peopleMap[a], peopleMap[b]);
                 });
-              if (!q) {
+            }
+
+            function rootIds() {
+              return roots.map(function (root) {
+                return root.id;
+              });
+            }
+
+            function crumbsForParent(parentId) {
+              if (!parentId) return [{ label: "Branches", current: true }];
+              return [{ label: "Branches", parentId: null }].concat(
+                ancestorChain(parentId).map(function (id, index, chain) {
+                  return {
+                    label: peopleMap[id].name,
+                    parentId: id,
+                    current: index === chain.length - 1,
+                  };
+                }),
+              );
+            }
+
+            // The generation that contains this person: their siblings, or the branch list.
+            function generationFor(personId) {
+              var parents = parentsMap[personId] || [];
+              if (parents.length && peopleMap[parents[0]]) {
+                return { parentId: parents[0], ids: childIds(parents[0]) };
+              }
+              if (
+                rootIds().some(function (id) {
+                  return id === personId;
+                })
+              ) {
+                return { parentId: null, ids: rootIds() };
+              }
+              return { parentId: null, ids: [personId], lone: true };
+            }
+
+            function render(scrollToMatch) {
+              var q = searchQuery;
+              var ids;
+              var crumbs;
+              var focusId = null;
+
+              if (q) {
+                searchNav.hidden = false;
+                prevButton.disabled = searchMatches.length < 2;
+                nextButton.disabled = searchMatches.length < 2;
+                if (!searchMatches.length) {
+                  matchCount.textContent = "no matches";
+                  ids = [];
+                  crumbs = [{ label: "Branches", parentId: null }];
+                } else {
+                  searchIndex =
+                    ((searchIndex % searchMatches.length) +
+                      searchMatches.length) %
+                    searchMatches.length;
+                  focusId = searchMatches[searchIndex];
+                  matchCount.textContent =
+                    searchIndex + 1 + " of " + searchMatches.length;
+                  var generation = generationFor(focusId);
+                  ids = generation.ids;
+                  if (generation.lone) {
+                    crumbs = [
+                      { label: "Branches", parentId: null },
+                      {
+                        label: peopleMap[focusId].name,
+                        current: true,
+                      },
+                    ];
+                  } else {
+                    crumbs = crumbsForParent(generation.parentId);
+                  }
+                }
+              } else {
+                searchNav.hidden = true;
                 matchCount.textContent = "";
-                return;
+                if (!currentParentId) {
+                  ids = rootIds();
+                  crumbs = [{ label: "Branches", current: true }];
+                } else {
+                  ids = childIds(currentParentId);
+                  crumbs = crumbsForParent(currentParentId);
+                }
               }
 
-              var matched = Object.keys(peopleMap).filter(function (id) {
-                var p = peopleMap[id];
-                return (
-                  p.name.toLowerCase().indexOf(q) !== -1 ||
-                  (p.nickname && p.nickname.toLowerCase().indexOf(q) !== -1) ||
-                  (spousesMap[id] &&
-                    spousesMap[id].some(function (s) {
-                      var sp = peopleMap[s.id];
-                      return sp && sp.name.toLowerCase().indexOf(q) !== -1;
-                    }))
-                );
-              });
-              matchCount.textContent = matched.length
-                ? matched.length + " found"
-                : "no matches";
-              if (!matched.length) return;
+              var crumbHtml = crumbs
+                .map(function (crumb, index) {
+                  var sep =
+                    index === 0
+                      ? ""
+                      : '<span class="ftree-crumb-sep" aria-hidden="true">/</span>';
+                  var control = crumb.current
+                    ? '<span class="ftree-crumb" aria-current="page">' +
+                      crumb.label +
+                      "</span>"
+                    : '<button type="button" class="ftree-crumb" data-parent="' +
+                      (crumb.parentId || "") +
+                      '">' +
+                      crumb.label +
+                      "</button>";
+                  return (
+                    '<li class="ftree-crumb-item">' + sep + control + "</li>"
+                  );
+                })
+                .join("");
 
-              matched.forEach(function (id) {
-                expandPathTo(id);
-                var li = container.querySelector('[data-pid="' + id + '"]');
-                if (!li) return;
-                var card = null;
-                Array.prototype.forEach.call(
-                  li.querySelector(".ftree-row").children,
-                  function (c) {
-                    if (
-                      !card &&
-                      c.classList.contains("ftree-card") &&
-                      !c.classList.contains("ftree-spouse-card")
-                    )
-                      card = c;
-                  },
-                );
-                if (card) card.classList.add("is-match");
-              });
+              var batchHtml;
+              if (!ids.length) {
+                batchHtml =
+                  '<p class="ftree-empty">' +
+                  (q ? "No matches." : "No children on record.") +
+                  "</p>";
+              } else {
+                batchHtml =
+                  '<ul class="ftree-batch">' +
+                  ids
+                    .map(function (id) {
+                      var person = peopleMap[id];
+                      return person
+                        ? "<li>" + makeCard(person, id === focusId) + "</li>"
+                        : "";
+                    })
+                    .join("") +
+                  "</ul>";
+              }
 
-              var first = container.querySelector(".ftree-card.is-match");
-              if (first)
-                first.scrollIntoView({ behavior: "smooth", block: "center" });
+              stage.innerHTML =
+                '<nav aria-label="Ancestors"><ol class="ftree-crumbs">' +
+                crumbHtml +
+                "</ol></nav>" +
+                batchHtml;
+
+              if (scrollToMatch && focusId) {
+                var match = stage.querySelector(".ftree-card.is-match");
+                if (match)
+                  match.scrollIntoView({ block: "nearest", behavior: "smooth" });
+              }
+            }
+
+            function openParent(parentId) {
+              searchQuery = "";
+              searchInput.value = "";
+              searchMatches = [];
+              searchIndex = 0;
+              currentParentId = parentId || null;
+              render();
+            }
+
+            function stepSearch(delta) {
+              if (searchMatches.length < 2) return;
+              searchIndex =
+                (searchIndex + delta + searchMatches.length) %
+                searchMatches.length;
+              render(true);
+            }
+
+            stage.addEventListener("click", function (e) {
+              var crumb = e.target.closest
+                ? e.target.closest(".ftree-crumb")
+                : null;
+              if (crumb && crumb.tagName === "BUTTON") {
+                openParent(crumb.getAttribute("data-parent"));
+                return;
+              }
+              if (e.target.closest && e.target.closest("a")) return;
+              var card = e.target.closest
+                ? e.target.closest(".ftree-card.is-openable")
+                : null;
+              if (!card) return;
+              openParent(card.getAttribute("data-pid"));
             });
 
+            stage.addEventListener("keydown", function (e) {
+              if (e.key !== "Enter" && e.key !== " ") return;
+              var card = e.target.closest
+                ? e.target.closest(".ftree-card.is-openable")
+                : null;
+              if (!card || card !== e.target) return;
+              e.preventDefault();
+              openParent(card.getAttribute("data-pid"));
+            });
+
+            prevButton.addEventListener("click", function () {
+              stepSearch(-1);
+            });
+            nextButton.addEventListener("click", function () {
+              stepSearch(1);
+            });
+
+            searchInput.addEventListener("input", function () {
+              searchQuery = this.value.trim().toLowerCase();
+              searchMatches = searchQuery ? matchingIds(searchQuery) : [];
+              searchIndex = 0;
+              render(true);
+            });
+
+            render();
             container.classList.add("visible");
           })
           .catch(function (err) {
