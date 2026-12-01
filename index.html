@@ -917,7 +917,8 @@
       .ftree-search-wrap {
         display: flex;
         align-items: center;
-        gap: 0.55rem;
+        flex-wrap: wrap;
+        gap: 0.45rem 0.55rem;
         flex: 1;
         min-width: 160px;
       }
@@ -931,6 +932,7 @@
       }
       .ftree-search {
         flex: 1;
+        min-width: 9rem;
         background: rgba(255, 255, 255, 0.6);
         border: 1px solid rgba(26, 58, 42, 0.2);
         border-radius: 3px;
@@ -947,12 +949,34 @@
       .ftree-search::placeholder {
         color: rgba(26, 58, 42, 0.3);
       }
+      .ftree-search-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .ftree-search-nav[hidden] {
+        display: none;
+      }
+      .ftree-search-step {
+        min-height: 44px;
+        padding: 0 0.75rem;
+      }
+      .ftree-search-step:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .ftree-search-step:disabled:hover {
+        background: transparent;
+        border-color: rgba(26, 58, 42, 0.22);
+      }
       .ftree-match-count {
         font-family: "EB Garamond", serif;
-        font-size: 0.72rem;
+        font-size: 0.78rem;
         font-style: italic;
-        color: rgba(26, 58, 42, 0.38);
+        color: rgba(26, 58, 42, 0.55);
         white-space: nowrap;
+        min-width: 4.2rem;
+        text-align: center;
       }
       .ftree-toolbar-btns {
         display: flex;
@@ -1811,8 +1835,8 @@
             branches. Choose a card to replace it with that person's children.
             The line above the cards is the chain of ancestors. Choose a name
             there to step back. Each card shows how many children that person
-            had, and how many descendants in total. Search by name to list
-            matches.
+            had, and how many descendants in total. Search by name, then use
+            Previous and Next to step through each match.
           </p>
         </div>
         <div class="container">
@@ -2195,7 +2219,7 @@
         }
 
         // One sibling (or branch root) card. Choosing it opens that person's children.
-        function makeCard(p) {
+        function makeCard(p, isMatch) {
           var isUnknown = p.id.indexOf("unknown") !== -1;
           var kids = childIds(p.id).length;
           var descendants = getDescendantCount(p.id);
@@ -2270,6 +2294,7 @@
           return (
             '<div class="ftree-card' +
             (openable ? " is-openable" : "") +
+            (isMatch ? " is-match" : "") +
             (p.death ? " is-deceased" : "") +
             (isUnknown ? " is-unknown" : "") +
             '" data-pid="' +
@@ -2314,6 +2339,8 @@
 
             var currentParentId = null;
             var searchQuery = "";
+            var searchMatches = [];
+            var searchIndex = 0;
 
             var toolbar = document.createElement("div");
             toolbar.className = "ftree-toolbar";
@@ -2321,7 +2348,11 @@
               '<div class="ftree-search-wrap">' +
               '<label class="ftree-search-label" for="ftree-search-input">Search</label>' +
               '<input class="ftree-search" id="ftree-search-input" type="search" placeholder="Name or nickname\u2026" aria-label="Search family tree">' +
-              '<span class="ftree-match-count"></span>' +
+              '<div class="ftree-search-nav" hidden>' +
+              '<button type="button" class="ftree-btn ftree-search-step" id="ftree-search-prev">Previous</button>' +
+              '<span class="ftree-match-count" aria-live="polite"></span>' +
+              '<button type="button" class="ftree-btn ftree-search-step" id="ftree-search-next">Next</button>' +
+              "</div>" +
               "</div>" +
               '<div class="ftree-toolbar-btns">' +
               '<a class="ftree-btn ftree-btn-suggest" href="mailto:jeff@jorczak.com?subject=Suggested%20Addition%20to%20Jorczak%20Genealogy">Suggest Additions</a>' +
@@ -2333,7 +2364,10 @@
             container.appendChild(stage);
 
             var searchInput = toolbar.querySelector(".ftree-search");
+            var searchNav = toolbar.querySelector(".ftree-search-nav");
             var matchCount = toolbar.querySelector(".ftree-match-count");
+            var prevButton = toolbar.querySelector("#ftree-search-prev");
+            var nextButton = toolbar.querySelector("#ftree-search-next");
 
             function matchingIds(q) {
               return Object.keys(peopleMap)
@@ -2355,38 +2389,86 @@
                 });
             }
 
-            function render() {
+            function rootIds() {
+              return roots.map(function (root) {
+                return root.id;
+              });
+            }
+
+            function crumbsForParent(parentId) {
+              if (!parentId) return [{ label: "Branches", current: true }];
+              return [{ label: "Branches", parentId: null }].concat(
+                ancestorChain(parentId).map(function (id, index, chain) {
+                  return {
+                    label: peopleMap[id].name,
+                    parentId: id,
+                    current: index === chain.length - 1,
+                  };
+                }),
+              );
+            }
+
+            // The generation that contains this person: their siblings, or the branch list.
+            function generationFor(personId) {
+              var parents = parentsMap[personId] || [];
+              if (parents.length && peopleMap[parents[0]]) {
+                return { parentId: parents[0], ids: childIds(parents[0]) };
+              }
+              if (
+                rootIds().some(function (id) {
+                  return id === personId;
+                })
+              ) {
+                return { parentId: null, ids: rootIds() };
+              }
+              return { parentId: null, ids: [personId], lone: true };
+            }
+
+            function render(scrollToMatch) {
               var q = searchQuery;
               var ids;
               var crumbs;
+              var focusId = null;
 
               if (q) {
-                ids = matchingIds(q);
-                matchCount.textContent = ids.length
-                  ? ids.length + " found"
-                  : "no matches";
-                crumbs = [
-                  { label: "Branches", parentId: null },
-                  { label: "Search", current: true },
-                ];
+                searchNav.hidden = false;
+                prevButton.disabled = searchMatches.length < 2;
+                nextButton.disabled = searchMatches.length < 2;
+                if (!searchMatches.length) {
+                  matchCount.textContent = "no matches";
+                  ids = [];
+                  crumbs = [{ label: "Branches", parentId: null }];
+                } else {
+                  searchIndex =
+                    ((searchIndex % searchMatches.length) +
+                      searchMatches.length) %
+                    searchMatches.length;
+                  focusId = searchMatches[searchIndex];
+                  matchCount.textContent =
+                    searchIndex + 1 + " of " + searchMatches.length;
+                  var generation = generationFor(focusId);
+                  ids = generation.ids;
+                  if (generation.lone) {
+                    crumbs = [
+                      { label: "Branches", parentId: null },
+                      {
+                        label: peopleMap[focusId].name,
+                        current: true,
+                      },
+                    ];
+                  } else {
+                    crumbs = crumbsForParent(generation.parentId);
+                  }
+                }
               } else {
+                searchNav.hidden = true;
                 matchCount.textContent = "";
                 if (!currentParentId) {
-                  ids = roots.map(function (root) {
-                    return root.id;
-                  });
+                  ids = rootIds();
                   crumbs = [{ label: "Branches", current: true }];
                 } else {
                   ids = childIds(currentParentId);
-                  crumbs = [{ label: "Branches", parentId: null }].concat(
-                    ancestorChain(currentParentId).map(function (id, index, chain) {
-                      return {
-                        label: peopleMap[id].name,
-                        parentId: id,
-                        current: index === chain.length - 1,
-                      };
-                    }),
-                  );
+                  crumbs = crumbsForParent(currentParentId);
                 }
               }
 
@@ -2423,7 +2505,9 @@
                   ids
                     .map(function (id) {
                       var person = peopleMap[id];
-                      return person ? "<li>" + makeCard(person) + "</li>" : "";
+                      return person
+                        ? "<li>" + makeCard(person, id === focusId) + "</li>"
+                        : "";
                     })
                     .join("") +
                   "</ul>";
@@ -2434,13 +2518,29 @@
                 crumbHtml +
                 "</ol></nav>" +
                 batchHtml;
+
+              if (scrollToMatch && focusId) {
+                var match = stage.querySelector(".ftree-card.is-match");
+                if (match)
+                  match.scrollIntoView({ block: "nearest", behavior: "smooth" });
+              }
             }
 
             function openParent(parentId) {
               searchQuery = "";
               searchInput.value = "";
+              searchMatches = [];
+              searchIndex = 0;
               currentParentId = parentId || null;
               render();
+            }
+
+            function stepSearch(delta) {
+              if (searchMatches.length < 2) return;
+              searchIndex =
+                (searchIndex + delta + searchMatches.length) %
+                searchMatches.length;
+              render(true);
             }
 
             stage.addEventListener("click", function (e) {
@@ -2469,9 +2569,18 @@
               openParent(card.getAttribute("data-pid"));
             });
 
+            prevButton.addEventListener("click", function () {
+              stepSearch(-1);
+            });
+            nextButton.addEventListener("click", function () {
+              stepSearch(1);
+            });
+
             searchInput.addEventListener("input", function () {
               searchQuery = this.value.trim().toLowerCase();
-              render();
+              searchMatches = searchQuery ? matchingIds(searchQuery) : [];
+              searchIndex = 0;
+              render(true);
             });
 
             render();
