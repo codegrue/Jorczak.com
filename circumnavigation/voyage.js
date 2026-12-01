@@ -135,22 +135,57 @@ function attachZoomPan(svg) {
     { passive: false, signal },
   );
 
+  const pointers = new Map();
+  let pinch = null;
+
+  function pairMetrics() {
+    const pts = [...pointers.values()];
+    const rect = svg.getBoundingClientRect();
+    const cx = (pts[0].x + pts[1].x) / 2;
+    const cy = (pts[0].y + pts[1].y) / 2;
+    return {
+      dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+      x: rect.width ? (cx - rect.left) / rect.width : 0.5,
+      y: rect.height ? (cy - rect.top) / rect.height : 0.5,
+    };
+  }
+
   svg.addEventListener(
-    "mousedown",
+    "pointerdown",
     (e) => {
-      if (e.button !== 0) return;
-      dragging = true;
-      dragMoved = false;
-      dragStart = { x: e.clientX, y: e.clientY, vbx: vb.x, vby: vb.y };
-      svg.style.cursor = "grabbing";
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try {
+        svg.setPointerCapture(e.pointerId);
+      } catch (err) {
+        // A pointer that is already gone cannot be captured.
+      }
+      if (pointers.size === 1) {
+        dragging = true;
+        dragMoved = false;
+        dragStart = { x: e.clientX, y: e.clientY, vbx: vb.x, vby: vb.y };
+        svg.style.cursor = "grabbing";
+      } else if (pointers.size >= 2) {
+        dragging = false;
+        const metrics = pairMetrics();
+        pinch = { dist: metrics.dist, zoom: getZoom() };
+      }
     },
     { signal },
   );
 
-  window.addEventListener(
-    "mousemove",
+  svg.addEventListener(
+    "pointermove",
     (e) => {
-      if (!dragging) return;
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size >= 2 && pinch && pinch.dist > 0) {
+        const metrics = pairMetrics();
+        setZoom(pinch.zoom * (metrics.dist / pinch.dist), metrics.x, metrics.y);
+        dragMoved = true;
+        return;
+      }
+      if (!dragging || !dragStart) return;
       const dxClient = e.clientX - dragStart.x;
       const dyClient = e.clientY - dragStart.y;
       if (Math.abs(dxClient) > 3 || Math.abs(dyClient) > 3) dragMoved = true;
@@ -163,16 +198,22 @@ function attachZoomPan(svg) {
     { signal },
   );
 
-  window.addEventListener(
-    "mouseup",
-    () => {
-      if (dragging) {
-        dragging = false;
-        svg.style.cursor = "grab";
-      }
-    },
-    { signal },
-  );
+  function endPointer(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (pointers.size === 1) {
+      const remaining = [...pointers.values()][0];
+      dragging = true;
+      dragMoved = true;
+      dragStart = { x: remaining.x, y: remaining.y, vbx: vb.x, vby: vb.y };
+      return;
+    }
+    dragging = false;
+    svg.style.cursor = "grab";
+  }
+
+  svg.addEventListener("pointerup", endPointer, { signal });
+  svg.addEventListener("pointercancel", endPointer, { signal });
 
   // Suppress clicks that arrived from a drag
   svg.addEventListener(
@@ -199,6 +240,7 @@ function attachZoomPan(svg) {
   );
 
   svg.style.cursor = "grab";
+  svg.style.touchAction = "none";
   reset.setZoom = (zoom) => setZoom(zoom);
   reset.getZoom = () => getZoom();
   reset.onZoom = (fn) => {
@@ -967,7 +1009,7 @@ function renderRouteTimeline() {
     monthRuns.length +
     " months and " +
     segmentRuns.length +
-    " courses. Months at left, courses at right; each card spans every stop it covers." +
+    ' courses. <span class="tl3-sub-wide">Months at left, courses at right; each card spans every stop it covers.</span><span class="tl3-sub-narrow">Each stop lists its month, destination, and course.</span>' +
     "</div>" +
     "</div>";
 
@@ -1151,6 +1193,63 @@ function renderRouteTimeline() {
       "</div>";
   });
 
+  html += "</div>";
+
+  function runAt(runs, index) {
+    return runs.find((run) => index >= run.start && index <= run.end) || null;
+  }
+
+  html += '<div class="tl3-stack">';
+  rows.forEach((row, i) => {
+    const monthId = row.type === "waypoint" ? row.w.month : row.month;
+    const monthMeta = monthById.get(monthId) || {};
+    const mi = monthIndexById.has(monthId) ? monthIndexById.get(monthId) : 0;
+    const monthNum = Number(String(monthId).replace(/^m/i, "")) || mi + 1;
+    const season = seasonForMonth(monthMeta);
+    const monthLine =
+      "Month " +
+      monthNum +
+      " · " +
+      calendarMonthFor(monthNum) +
+      " " +
+      calendarYearFor(monthNum, startYear) +
+      (season ? " · " + season : "");
+    const segRun = runAt(segmentRuns, i);
+    const segMeta = segRun ? segmentById.get(segRun.id) || {} : {};
+    const segIndex = segRun && segmentIndexById.has(segRun.id) ? segmentIndexById.get(segRun.id) : 0;
+    const courseLine = segRun
+      ? "Course " + String(segIndex + 1).padStart(2, "0") + " · " + (segMeta.name || segRun.id)
+      : "";
+    let stopLine = "";
+    let detail = "";
+    if (row.type === "event") {
+      stopLine = row.kind === "home" ? "Home trip" : "Haul Out";
+      const days = formatDays(row.days);
+      detail = days ? days + (row.kind === "home" ? " away" : " in the yard") : "";
+    } else {
+      const w = row.w;
+      stopLine = w.label;
+      const route = routeIntoWp.get(w.id);
+      const bits = [];
+      const ashore = formatDays(w.tourStayDays);
+      if (ashore) bits.push(ashore + " ashore");
+      if (route) bits.push(formatNm(route.distanceNm) + " · " + route.days + "d at sea");
+      detail = bits.join(" · ");
+    }
+    html +=
+      '<article class="tl3-stack-card" style="--accent:' +
+      monthColor(mi) +
+      '">' +
+      '<div class="tl3-stack-kicker">' +
+      monthLine +
+      "</div>" +
+      '<div class="tl3-stack-stop">' +
+      stopLine +
+      "</div>" +
+      (courseLine ? '<div class="tl3-stack-course">' + courseLine + "</div>" : "") +
+      (detail ? '<div class="tl3-stack-meta">' + detail + "</div>" : "") +
+      "</article>";
+  });
   html += "</div>";
 
   host.innerHTML = html;

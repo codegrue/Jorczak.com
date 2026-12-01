@@ -590,6 +590,14 @@ function renderCashFlow() {
   const labels = $("#cf-labels");
   bars.innerHTML = "";
   labels.innerHTML = "";
+  let readout = document.getElementById("cf-readout");
+  if (!readout) {
+    readout = document.createElement("div");
+    readout.id = "cf-readout";
+    readout.className = "cf-readout";
+    labels.insertAdjacentElement("afterend", readout);
+  }
+  readout.textContent = "";
 
   totals.forEach((t, i) => {
     const bar = document.createElement("div");
@@ -597,7 +605,24 @@ function renderCashFlow() {
     bar.style.height = Math.round((t.mid / max) * 100) + "%";
     bar.style.background = barColor(t.mid);
     bar.dataset.tip = `${t.num}: ${fmt(t.mid)}`;
+    bar.setAttribute("role", "button");
+    bar.tabIndex = 0;
+    bar.setAttribute("aria-label", `${t.num}: ${fmt(t.mid)}`);
+    const tip = bar.dataset.tip;
+    const select = () => {
+      bars.querySelectorAll(".cf-bar.is-selected").forEach((el) => el.classList.remove("is-selected"));
+      bar.classList.add("is-selected");
+      readout.textContent = tip;
+    };
+    bar.addEventListener("click", select);
+    bar.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        select();
+      }
+    });
     bars.appendChild(bar);
+    if (i === 0) select();
 
     const lbl = document.createElement("div");
     lbl.className = "cf-lbl";

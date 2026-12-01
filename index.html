@@ -209,6 +209,7 @@
       /* ─── ① HERO ─────────────────────────────────────────────── */
       #hero {
         min-height: 100vh;
+        min-height: 100dvh;
         background-color: var(--green);
         position: relative;
         display: flex;
@@ -216,8 +217,8 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        padding: 5rem 2rem 4rem;
-        overflow: hidden;
+        padding: 5rem 2rem calc(6.5rem + env(safe-area-inset-bottom, 0px));
+        overflow: visible;
       }
 
       /* Parchment grain overlay */
@@ -256,7 +257,8 @@
 
       .hero-name {
         font-family: "Playfair Display", Georgia, serif;
-        font-size: clamp(5rem, 18vw, 14rem);
+        font-size: clamp(2.6rem, 16vw, 14rem);
+        max-width: 100%;
         font-weight: 900;
         line-height: 0.92;
         color: var(--parchment);
@@ -282,7 +284,7 @@
 
       .hero-scroll {
         position: absolute;
-        bottom: 2.5rem;
+        bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
         left: 50%;
         transform: translateX(-50%);
         z-index: 1;
@@ -597,7 +599,7 @@
 
       .people-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 2rem;
         margin-top: 2.5rem;
       }
@@ -1056,7 +1058,23 @@
       }
 
       /* ─── Hero nav ───────────────────────────────────────────── */
+      .hero-nav {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.15rem 1.15rem;
+        width: min(100%, 42rem);
+        margin-top: 1.75rem;
+      }
       .hero-nav-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.35rem 0.15rem;
         font-size: 0.68rem;
         letter-spacing: 0.18em;
         text-transform: uppercase;
@@ -1072,6 +1090,12 @@
 
       /* ─── Responsive tweaks ──────────────────────────────────── */
       @media (max-width: 600px) {
+        .section {
+          padding: 3.5rem 1.25rem;
+        }
+        #hero {
+          padding: 3.25rem 1.25rem calc(6rem + env(safe-area-inset-bottom, 0px));
+        }
         .etymology-chain {
           flex-direction: column;
           align-items: flex-start;
@@ -1082,9 +1106,48 @@
         .etym-step {
           width: 100%;
         }
+        .bar-row {
+          flex-wrap: wrap;
+          gap: 0.35rem 0.75rem;
+        }
+        .bar-label {
+          min-width: 0;
+          flex-basis: 100%;
+          text-align: left;
+        }
+        .ftree-list,
+        .ftree-children {
+          padding-left: 0.35rem;
+          margin-left: 0.35rem;
+        }
+        .ftree-list > .ftree-node::before,
+        .ftree-children > .ftree-node::before {
+          left: -0.35rem;
+          width: 0.3rem;
+        }
+        #tree-container {
+          overflow-x: auto;
+        }
+        .ftree-toggle,
+        .ftree-leaf,
+        .ftree-card-extlink {
+          width: 44px;
+          height: 44px;
+        }
+        .ftree-toggle,
+        .ftree-leaf {
+          margin-top: 0.15rem;
+        }
+        .ftree-card {
+          padding-right: 3rem;
+        }
+        .ftree-card-extlink {
+          top: 0.15rem;
+          right: 0.15rem;
+        }
       }
 
-      @media (max-width: 580px) {
+      @media (max-width: 600px) {
         /* Spouse groups wrap to their own line below the primary card */
         .ftree-row {
           flex-wrap: wrap;
@@ -1094,7 +1157,7 @@
           align-items: center;
           gap: 0.4rem;
           flex-basis: 100%;
-          padding-left: 1.45rem; /* align with primary card edge */
+          padding-left: calc(44px + 0.4rem); /* align under the primary card */
           margin-top: 0.1rem;
         }
         .ftree-spouse-group .ftree-sep {
@@ -1113,20 +1176,7 @@
       <p class="hero-tagline reveal" style="transition-delay: 0.24s">
         A name rooted in earth and history
       </p>
-      <nav
-        aria-label="Page sections"
-        style="
-          position: absolute;
-          bottom: 5.5rem;
-          left: 50%;
-          transform: translateX(-50%);
-          z-index: 1;
-          display: flex;
-          gap: 1.5rem;
-          flex-wrap: wrap;
-          justify-content: center;
-        "
-      >
+      <nav class="hero-nav" aria-label="Page sections">
         <a href="#origin" class="hero-nav-link">Origin</a>
         <a href="#meaning" class="hero-nav-link">Meaning</a>
         <a href="#distribution" class="hero-nav-link">Distribution</a>
