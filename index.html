@@ -690,50 +690,52 @@
         padding: 0;
         margin: 0;
       }
-      .ftree-list,
+      .ftree-node {
+        margin: 0.4rem 0;
+      }
       .ftree-children {
-        padding-left: 0.9rem;
-        margin-left: 0.95rem;
-        border-left: 1px solid rgba(26, 58, 42, 0.18);
+        margin: 0.15rem 0 0.55rem;
       }
-
-      /* Horizontal connector from left-border to each row */
-      .ftree-list > .ftree-node,
-      .ftree-children > .ftree-node {
-        position: relative;
-      }
-      .ftree-list > .ftree-node::before,
-      .ftree-children > .ftree-node::before {
-        content: "";
-        position: absolute;
-        left: -0.9rem;
-        top: 1.05rem;
-        width: 0.65rem;
-        border-top: 1px solid rgba(26, 58, 42, 0.18);
+      .ftree-children-label {
+        font-family: "EB Garamond", serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(26, 58, 42, 0.5);
+        padding: 0.45rem 0 0.3rem;
+        margin: 0.1rem 0 0.15rem;
+        border-bottom: 1px solid rgba(26, 58, 42, 0.16);
       }
 
       /* ── Row ────────────────────────────────────────────────── */
       .ftree-row {
+        --ftree-toggle: 2.25rem;
         display: flex;
-        align-items: stretch;
-        gap: 0.4rem;
-        padding: 0.22rem 0;
-        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 0.55rem;
+        width: 100%;
+      }
+      .ftree-person {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
       }
 
       /* ── [+]/[−] Toggle button ──────────────────────────────── */
       .ftree-toggle {
-        width: 1rem;
-        height: 1rem;
+        width: var(--ftree-toggle);
+        height: var(--ftree-toggle);
         flex-shrink: 0;
         align-self: flex-start;
-        margin-top: 0.52rem;
+        margin-top: 0.15rem;
         background: rgba(26, 58, 42, 0.07);
         border: 1px solid rgba(26, 58, 42, 0.25);
         border-radius: 2px;
         color: var(--green);
         cursor: pointer;
-        font-size: 0.72rem;
+        font-size: 0.9rem;
         font-weight: 700;
         font-family: monospace;
         display: inline-flex;
@@ -750,10 +752,11 @@
 
       /* Leaf indent spacer */
       .ftree-leaf {
-        width: 1rem;
+        width: var(--ftree-toggle);
+        height: var(--ftree-toggle);
         flex-shrink: 0;
         align-self: flex-start;
-        margin-top: 0.55rem;
+        margin-top: 0.15rem;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -768,6 +771,7 @@
         border: 1px solid rgba(26, 58, 42, 0.16);
         border-radius: 4px;
         padding: 0.42rem 2rem 1.15rem 0.9rem;
+        width: 100%;
         position: relative;
         transition:
           background 0.2s,
@@ -794,6 +798,14 @@
         display: none;
       }
 
+      .ftree-card-gen {
+        font-family: "EB Garamond", serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--crimson);
+        margin-bottom: 0.12rem;
+      }
       .ftree-card-name {
         font-family: "Playfair Display", serif;
         font-size: 0.88rem;
@@ -902,9 +914,15 @@
         pointer-events: none;
       }
 
-      /* Spouse group: sep + spouse card as a unit */
+      /* Spouse sits under the person, still full width */
       .ftree-spouse-group {
-        display: contents; /* transparent in the flex row by default */
+        display: flex;
+        align-items: flex-start;
+        gap: 0.45rem;
+      }
+      .ftree-spouse-group .ftree-card {
+        flex: 1;
+        min-width: 0;
       }
 
       /* "m." / "div." separator between cards */
@@ -913,7 +931,7 @@
         font-size: 0.7rem;
         color: rgba(26, 58, 42, 0.38);
         flex-shrink: 0;
-        margin-top: 0.65rem;
+        margin-top: 0.55rem;
       }
 
       /* ── Toolbar (search + expand/collapse) ─────────────────── */
@@ -1115,28 +1133,12 @@
           flex-basis: 100%;
           text-align: left;
         }
-        .ftree-list,
-        .ftree-children {
-          padding-left: 0.35rem;
-          margin-left: 0.35rem;
+        .ftree-row {
+          --ftree-toggle: 44px;
         }
-        .ftree-list > .ftree-node::before,
-        .ftree-children > .ftree-node::before {
-          left: -0.35rem;
-          width: 0.3rem;
-        }
-        #tree-container {
-          overflow-x: auto;
-        }
-        .ftree-toggle,
-        .ftree-leaf,
         .ftree-card-extlink {
           width: 44px;
           height: 44px;
-        }
-        .ftree-toggle,
-        .ftree-leaf {
-          margin-top: 0.15rem;
         }
         .ftree-card {
           padding-right: 3rem;
@@ -1147,23 +1149,6 @@
         }
       }
 
-      @media (max-width: 600px) {
-        /* Spouse groups wrap to their own line below the primary card */
-        .ftree-row {
-          flex-wrap: wrap;
-        }
-        .ftree-spouse-group {
-          display: flex;
-          align-items: center;
-          gap: 0.4rem;
-          flex-basis: 100%;
-          padding-left: calc(44px + 0.4rem); /* align under the primary card */
-          margin-top: 0.1rem;
-        }
-        .ftree-spouse-group .ftree-sep {
-          margin-top: 0;
-        }
-      }
     </style>
   </head>
   <body>
@@ -1857,11 +1842,12 @@
           </h2>
           <div class="ornament reveal" style="transition-delay: 0.14s">✦</div>
           <p class="reveal" style="transition-delay: 0.18s">
-            Each branch is listed from its earliest known ancestor. Click the
-            <strong>+</strong> beside any person to expand their children, or
-            use <em>Expand All</em> to reveal the full tree at once. Search by
-            name to highlight a match and automatically open the path to that
-            person.
+            Each branch is listed from its earliest known ancestor. Open the
+            <strong>+</strong> beside a person to show their children in a
+            full-width list underneath. Each card is marked with its
+            generation. Use <em>Expand All</em> to reveal the full tree at
+            once. Search by name to highlight a match and open the path to
+            that person.
           </p>
         </div>
         <div class="container">
@@ -2198,7 +2184,7 @@
         }
 
         // Build a card for one person (primary or spouse)
-        function makeCard(p, isSpouse, isUnknown) {
+        function makeCard(p, isSpouse, isUnknown, generation) {
           var lines = [];
           if (p.maidenName)
             lines.push("<em>n\u00e9e</em>\u00a0" + p.maidenName);
@@ -2273,6 +2259,9 @@
             cls +
             '">' +
             fsLink +
+            (!isSpouse && generation
+              ? '<div class="ftree-card-gen">Generation ' + generation + "</div>"
+              : "") +
             '<div class="ftree-card-name">' +
             displayName +
             "</div>" +
@@ -2287,10 +2276,11 @@
           );
         }
 
-        // Build an explorer-style tree node (and its nested children) as HTML
-        function buildNodeHTML(personId) {
+        // Build one person, then their children in a full-width list.
+        function buildNodeHTML(personId, generation) {
           var person = peopleMap[personId];
           if (!person) return "";
+          generation = generation || 1;
 
           var children = (childrenMap[personId] || [])
             .slice()
@@ -2326,7 +2316,8 @@
             h += '<span class="ftree-leaf">\u00b7</span>';
           }
 
-          h += makeCard(person, false, isUnknown);
+          h += '<div class="ftree-person">';
+          h += makeCard(person, false, isUnknown, generation);
 
           spouses
             .slice()
@@ -2348,12 +2339,16 @@
                 "</span>";
             });
 
-          h += "</div>";
+          h += "</div></div>";
 
           if (hasKids) {
             h += '<ul class="ftree-children" id="' + uid + '" hidden>';
+            h +=
+              '<li class="ftree-children-label">Children of ' +
+              person.name +
+              "</li>";
             children.forEach(function (cid) {
-              h += buildNodeHTML(cid);
+              h += buildNodeHTML(cid, generation + 1);
             });
             h += "</ul>";
           }
@@ -2376,36 +2371,6 @@
             // Sort roots by earliest known birth date; unknown births stay at the bottom.
             roots.sort(comparePeopleByBirth);
 
-            // Equalize primary card widths within one UL level to the widest natural size
-            function equalizeLevel(ul) {
-              var cards = [];
-              Array.prototype.forEach.call(ul.children, function (li) {
-                var row = li.querySelector(".ftree-row");
-                if (!row) return;
-                var card = null;
-                Array.prototype.forEach.call(row.children, function (child) {
-                  if (
-                    !card &&
-                    child.classList.contains("ftree-card") &&
-                    !child.classList.contains("ftree-spouse-card")
-                  ) {
-                    card = child;
-                  }
-                });
-                if (card) {
-                  card.style.minWidth = "";
-                  cards.push(card);
-                }
-              });
-              var maxW = cards.reduce(function (m, c) {
-                return Math.max(m, c.offsetWidth);
-              }, 0);
-              if (maxW > 0)
-                cards.forEach(function (c) {
-                  c.style.minWidth = maxW + "px";
-                });
-            }
-
             // ── Toolbar ─────────────────────────────────────────────
             var toolbar = document.createElement("div");
             toolbar.className = "ftree-toolbar";
@@ -2427,11 +2392,10 @@
             list.className = "ftree-list";
             var htmlParts = [];
             roots.forEach(function (root) {
-              htmlParts.push(buildNodeHTML(root.id));
+              htmlParts.push(buildNodeHTML(root.id, 1));
             });
             list.innerHTML = htmlParts.join("");
             container.appendChild(list);
-            equalizeLevel(list);
 
             // ── Expand / Collapse All ────────────────────────────────
             function expandAll() {
@@ -2449,9 +2413,6 @@
                     }
                   }
                 });
-              container
-                .querySelectorAll(".ftree-list, .ftree-children")
-                .forEach(equalizeLevel);
             }
             function collapseAll() {
               container
@@ -2492,9 +2453,6 @@
               );
               btn.textContent = expanded ? "+" : "\u2212";
               childList.hidden = expanded;
-              if (!expanded) {
-                equalizeLevel(childList);
-              }
             });
 
             // ── Search ───────────────────────────────────────────────
@@ -2519,7 +2477,6 @@
                     tbtn.setAttribute("aria-expanded", "true");
                     tbtn.textContent = "\u2212";
                   }
-                  equalizeLevel(ul);
                 }
               }
             }
@@ -2559,17 +2516,8 @@
                 expandPathTo(id);
                 var li = container.querySelector('[data-pid="' + id + '"]');
                 if (!li) return;
-                var card = null;
-                Array.prototype.forEach.call(
-                  li.querySelector(".ftree-row").children,
-                  function (c) {
-                    if (
-                      !card &&
-                      c.classList.contains("ftree-card") &&
-                      !c.classList.contains("ftree-spouse-card")
-                    )
-                      card = c;
-                  },
+                var card = li.querySelector(
+                  ".ftree-card:not(.ftree-spouse-card)",
                 );
                 if (card) card.classList.add("is-match");
               });
