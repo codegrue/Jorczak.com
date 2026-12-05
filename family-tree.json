@@ -234,8 +234,8 @@
       "gender": "f"
     },
     {
-      "id": "symon-1866",
-      "name": "Symon Jorczak",
+      "id": "simon-1866",
+      "name": "Simon Jorczak",
       "birth": "1866",
       "birthplace": "Austria",
       "location": "Chicopee, Massachusetts",
@@ -852,11 +852,12 @@
       "id": "donald-1939",
       "name": "Donald Francis Jorczak",
       "birth": "Jun 29, 1939",
-        "birthplace": "Massachusetts, United States",
+      "birthplace": "Chicopee, Massachusetts",
       "death": "Oct 25, 2016",
       "location": "Montgomery, Texas",
       "bio": "Metallurgical Engineering, RPI; Worthington &amp; Dresser Rand",
-        "familySearchUrl": "https://www.familysearch.org/ark:/61903/1:1:6FSM-7WQD?lang=en",
+      "link": "https://www.shmfh.com/obituaries/Donald-Jorczak/",
+      "familySearchUrl": "https://www.familysearch.org/ark:/61903/1:1:6FSM-7WQD?lang=en",
       "gender": "m"
     },
     {
@@ -866,12 +867,17 @@
     },
     {
       "id": "bruce-j",
-      "name": "Bruce Jorczak",
+      "name": "Bruce Philip Jorczak",
+      "birth": "Feb 1, 1963",
+      "location": "Trabuco Canyon, California",
       "gender": "m"
     },
     {
       "id": "mary-bruce",
-      "name": "Mary Jorczak",
+      "name": "Mary Patricia Jorczak",
+      "birth": "Sep 17, 1960",
+      "maidenName": "Decoursey",
+      "location": "Trabuco Canyon, California",
       "gender": "f"
     },
     {
@@ -881,12 +887,15 @@
     },
     {
       "id": "jay-j-don",
-      "name": "Jay Jorczak",
+      "name": "Jay Christopher Jorczak",
+      "location": "Pinehurst, Texas",
       "gender": "m"
     },
     {
       "id": "sheri-j",
       "name": "Sheri Jorczak",
+      "location": "Pinehurst, Texas",
+      "bio": "Occupational therapist",
       "gender": "f"
     },
     {
@@ -894,6 +903,7 @@
         "name": "Alan David Jorczak",
         "birth": "Mar 22, 1941",
         "birthplace": "Massachusetts, United States",
+        "location": "Ormond Beach, Florida",
         "familySearchUrl": "https://www.familysearch.org/ark:/61903/1:1:QK9X-MVTT?lang=en",
       "gender": "m"
     },
@@ -906,15 +916,112 @@
     },
     {
       "id": "paul-j-don",
-      "name": "Paul Jorczak",
+      "name": "Paul Joseph Jorczak",
         "birth": "1944",
         "birthplace": "New Jersey, United States",
+        "location": "Houston, Texas",
         "familySearchUrl": "https://www.familysearch.org/ark:/61903/1:1:6FSM-7WQX?lang=en",
       "gender": "m"
     },
     {
       "id": "cindy-paul-j",
-      "name": "Cindy Jorczak",
+      "name": "Lucinda Jorczak",
+      "nickname": "Cindy",
+      "gender": "f"
+    },
+    {
+      "id": "julia-1965",
+      "name": "Julia Lynn Jorczak",
+      "birth": "1965",
+      "location": "Ormond Beach, Florida",
+      "gender": "f"
+    },
+    {
+      "id": "sandra-1968",
+      "name": "Sandra Jorczak",
+      "birth": "1968",
+      "death": "2019",
+      "gender": "f"
+    },
+    {
+      "id": "joseph-1971",
+      "name": "Joseph Jorczak",
+      "birth": "1971",
+      "gender": "m"
+    },
+    {
+      "id": "joannie-weinerth",
+      "name": "Joannie Jorczak",
+      "maidenName": "Weinerth",
+      "gender": "f"
+    },
+    {
+      "id": "katherine-2004",
+      "name": "Katherine Jorczak",
+      "birth": "2004",
+      "gender": "f"
+    },
+    {
+      "id": "william-2006",
+      "name": "William Jorczak",
+      "birth": "2006",
+      "gender": "m"
+    },
+    {
+      "id": "natalie-2009",
+      "name": "Natalie Jorczak",
+      "birth": "2009",
+      "gender": "f"
+    },
+    {
+      "id": "craig-j",
+      "name": "Craig Joseph Jorczak",
+      "birth": "1983",
+      "gender": "m"
+    },
+    {
+      "id": "alli-craig",
+      "name": "Alli Jorczak",
+      "gender": "f"
+    },
+    {
+      "id": "andrew-paul",
+      "name": "Andrew Jorczak",
+      "gender": "m"
+    },
+    {
+      "id": "caroline-silverman",
+      "name": "Caroline Jorczak",
+      "maidenName": "Silverman",
+      "gender": "f"
+    },
+    {
+      "id": "robert-bruce",
+      "name": "Robert Elliott Jorczak",
+      "gender": "m"
+    },
+    {
+      "id": "matthew-bruce",
+      "name": "Matthew Ryan Jorczak",
+      "location": "Castaic, California",
+      "gender": "m"
+    },
+    {
+      "id": "daniel-bruce",
+      "name": "Daniel Joseph Jorczak",
+      "location": "El Cajon, California",
+      "gender": "m"
+    },
+    {
+      "id": "jackson-jay",
+      "name": "Jackson Jorczak",
+      "location": "Houston, Texas",
+      "bio": "Ocean Engineering, Texas A&amp;M",
+      "gender": "m"
+    },
+    {
+      "id": "jessica-jay",
+      "name": "Jessica Jorczak",
       "gender": "f"
     },
 
@@ -1466,8 +1573,8 @@
       "status": "married"
     },
     {
-      "id": "m-symon",
-      "spouseA": "symon-1866",
+      "id": "m-simon",
+      "spouseA": "simon-1866",
       "spouseB": "julia-1871",
       "status": "married"
     },
@@ -1589,6 +1696,24 @@
       "id": "m-paul-don",
       "spouseA": "paul-j-don",
       "spouseB": "cindy-paul-j",
+      "status": "married"
+    },
+    {
+      "id": "m-joseph-1971",
+      "spouseA": "joseph-1971",
+      "spouseB": "joannie-weinerth",
+      "status": "married"
+    },
+    {
+      "id": "m-craig",
+      "spouseA": "craig-j",
+      "spouseB": "alli-craig",
+      "status": "married"
+    },
+    {
+      "id": "m-andrew-paul",
+      "spouseA": "andrew-paul",
+      "spouseB": "caroline-silverman",
       "status": "married"
     },
     {
@@ -1717,7 +1842,7 @@
     { "child": "grace-j",       "parents": ["jennifer-martin"]           },
     { "child": "emma-j",        "parents": ["jennifer-martin"]           },
     {
-      "child": "symon-1866",
+      "child": "simon-1866",
       "parents": [
         "francis-1840",
         "mary-kutron"
@@ -1740,14 +1865,14 @@
     {
       "child": "wanda-1891",
       "parents": [
-        "symon-1866",
+        "simon-1866",
         "julia-1871"
       ]
     },
     {
       "child": "jan-szymon-1892",
       "parents": [
-        "symon-1866",
+        "simon-1866",
         "julia-1871"
       ]
     },
@@ -1789,7 +1914,7 @@
     {
       "child": "mary-julia-1894",
       "parents": [
-        "symon-1866",
+        "simon-1866",
         "julia-1871"
       ]
     },
@@ -1824,7 +1949,7 @@
     {
       "child": "stanislaw-1895",
       "parents": [
-        "symon-1866",
+        "simon-1866",
         "julia-1871"
       ]
     },
@@ -1859,7 +1984,7 @@
     {
       "child": "victoria-1897",
       "parents": [
-        "symon-1866",
+        "simon-1866",
         "julia-1871"
       ]
     },
@@ -1887,14 +2012,14 @@
     {
       "child": "lizzie-1901",
       "parents": [
-        "symon-1866",
+        "simon-1866",
         "julia-1871"
       ]
     },
     {
       "child": "anna-1902",
       "parents": [
-        "symon-1866",
+        "simon-1866",
         "julia-1871"
       ]
     },
@@ -1922,7 +2047,7 @@
     {
       "child": "joseph-1911",
       "parents": [
-        "symon-1866",
+        "simon-1866",
         "julia-1871"
       ]
     },
@@ -1936,14 +2061,14 @@
     {
       "child": "francis-1904",
       "parents": [
-        "symon-1866",
+        "simon-1866",
         "julia-1871"
       ]
     },
     {
       "child": "helena-1908",
       "parents": [
-        "symon-1866",
+        "simon-1866",
         "julia-1871"
       ]
     },
@@ -2073,6 +2198,19 @@
     { "child": "donald-1939",   "parents": ["joseph-1911", "phyllis"] },
     { "child": "alan-j-don",    "parents": ["joseph-1911", "phyllis"] },
     { "child": "paul-j-don",    "parents": ["joseph-1911", "phyllis"] },
+    { "child": "julia-1965",    "parents": ["alan-j-don", "ceil-alan"] },
+    { "child": "sandra-1968",   "parents": ["alan-j-don", "ceil-alan"] },
+    { "child": "joseph-1971",   "parents": ["alan-j-don", "ceil-alan"] },
+    { "child": "katherine-2004","parents": ["joseph-1971", "joannie-weinerth"] },
+    { "child": "william-2006",  "parents": ["joseph-1971", "joannie-weinerth"] },
+    { "child": "natalie-2009",  "parents": ["joseph-1971", "joannie-weinerth"] },
+    { "child": "craig-j",       "parents": ["paul-j-don", "cindy-paul-j"] },
+    { "child": "andrew-paul",   "parents": ["paul-j-don", "cindy-paul-j"] },
+    { "child": "robert-bruce",  "parents": ["bruce-j", "mary-bruce"] },
+    { "child": "matthew-bruce", "parents": ["bruce-j", "mary-bruce"] },
+    { "child": "daniel-bruce",  "parents": ["bruce-j", "mary-bruce"] },
+    { "child": "jackson-jay",   "parents": ["jay-j-don", "sheri-j"] },
+    { "child": "jessica-jay",   "parents": ["jay-j-don", "sheri-j"] },
     { "child": "edward-1919",   "parents": ["casimer-1874", "caroline-zielinski-1881"] },
     { "child": "edward-jr-ej",  "parents": ["edward-1919", "marie-ej"] },
     { "child": "michael-ej",    "parents": ["edward-1919", "marie-ej"] },
