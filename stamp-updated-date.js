@@ -1,26 +1,15 @@
 const fs = require("fs");
-const { execSync } = require("child_process");
 
 const INDEX_PATH = "index.html";
 const TARGET_REGEX = /const BUILD_UPDATED_DATE = "[^"]*";/;
 
-function getLatestCommitIsoDate() {
-  try {
-    return execSync("git log -1 --format=%cI", { encoding: "utf8" }).trim();
-  } catch {
-    return new Date().toISOString();
-  }
-}
-
-function formatDate(isoString) {
-  const date = new Date(isoString);
-  const validDate = Number.isNaN(date.getTime()) ? new Date() : date;
+function formatToday() {
   return new Intl.DateTimeFormat("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
-    timeZone: "UTC",
-  }).format(validDate);
+    timeZone: "America/New_York",
+  }).format(new Date());
 }
 
 function stampIndex(dateString) {
@@ -35,7 +24,6 @@ function stampIndex(dateString) {
   fs.writeFileSync(INDEX_PATH, updated, "utf8");
 }
 
-const isoDate = getLatestCommitIsoDate();
-const formatted = formatDate(isoDate);
+const formatted = formatToday();
 stampIndex(formatted);
 console.log(`Stamped build date: ${formatted}`);
