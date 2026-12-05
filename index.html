@@ -557,9 +557,9 @@
       }
 
       .crest-svg-wrap svg {
-        max-width: 320px;
+        max-width: 420px;
         width: 100%;
-        filter: drop-shadow(0 8px 24px rgba(26, 58, 42, 0.2));
+        filter: drop-shadow(0 16px 28px rgba(28, 20, 9, 0.22));
       }
 
       .crest-legend h3 {
@@ -1418,233 +1418,279 @@
             <div class="crest-svg-wrap reveal" style="transition-delay: 0.2s">
               <!-- Heraldic shield SVG -->
               <svg
-                viewBox="0 0 280 340"
+                viewBox="0 0 400 470"
                 xmlns="http://www.w3.org/2000/svg"
                 role="img"
                 aria-label="Derived Jorczak family crest"
               >
                 <defs>
-                  <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#e0c06a" />
-                    <stop offset="100%" stop-color="#a07820" />
+                  <linearGradient id="crestGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f8e7b0" />
+                    <stop offset="42%" stop-color="#d4b15a" />
+                    <stop offset="100%" stop-color="#8d6824" />
                   </linearGradient>
-                  <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#254d38" />
-                    <stop offset="100%" stop-color="#1a3a2a" />
+                  <linearGradient id="crestGoldAcross" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#8d6824" />
+                    <stop offset="18%" stop-color="#f4e2a4" />
+                    <stop offset="50%" stop-color="#c9a84c" />
+                    <stop offset="82%" stop-color="#f4e2a4" />
+                    <stop offset="100%" stop-color="#7a5a1e" />
                   </linearGradient>
-                  <clipPath id="shieldClip">
+                  <radialGradient id="crestCrimson" cx="32%" cy="24%" r="85%">
+                    <stop offset="0%" stop-color="#b4332c" />
+                    <stop offset="55%" stop-color="#8b1a1a" />
+                    <stop offset="100%" stop-color="#5c1010" />
+                  </radialGradient>
+                  <radialGradient id="crestSilver" cx="40%" cy="20%" r="90%">
+                    <stop offset="0%" stop-color="#fffaf1" />
+                    <stop offset="70%" stop-color="#f3ead8" />
+                    <stop offset="100%" stop-color="#d5cbb6" />
+                  </radialGradient>
+                  <radialGradient id="crestSky" cx="42%" cy="22%" r="95%">
+                    <stop offset="0%" stop-color="#8eafc4" />
+                    <stop offset="52%" stop-color="#5d7f96" />
+                    <stop offset="100%" stop-color="#2c4456" />
+                  </radialGradient>
+                  <radialGradient id="crestGreen" cx="35%" cy="28%" r="90%">
+                    <stop offset="0%" stop-color="#3d6b52" />
+                    <stop offset="58%" stop-color="#1a3a2a" />
+                    <stop offset="100%" stop-color="#0e2418" />
+                  </radialGradient>
+                  <linearGradient id="crestSheen" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38" />
+                    <stop offset="45%" stop-color="#ffffff" stop-opacity="0.05" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </linearGradient>
+                  <radialGradient id="crestVignette" cx="50%" cy="42%" r="68%">
+                    <stop offset="55%" stop-color="#000000" stop-opacity="0" />
+                    <stop offset="100%" stop-color="#1c1409" stop-opacity="0.28" />
+                  </radialGradient>
+                  <clipPath id="crestClip">
                     <path
-                      d="M140 10 L270 10 L270 200 Q270 320 140 335 Q10 320 10 200 L10 10 Z"
+                      d="M200 26
+                         C268 26 332 38 348 52
+                         C358 60 360 74 360 88
+                         L360 186
+                         C360 250 330 330 200 428
+                         C70 330 40 250 40 186
+                         L40 88
+                         C40 74 42 60 52 52
+                         C68 38 132 26 200 26 Z"
                     />
                   </clipPath>
                 </defs>
 
-                <!-- Shield shadow -->
-                <path
-                  d="M144 14 L274 14 L274 204 Q274 324 144 339 Q14 324 14 204 L14 14 Z"
-                  fill="rgba(0,0,0,0.18)"
-                  transform="translate(3,3)"
-                />
+                <g clip-path="url(#crestClip)">
+                  <rect x="40" y="26" width="160" height="162" fill="url(#crestCrimson)" />
+                  <rect x="200" y="26" width="160" height="162" fill="url(#crestSilver)" />
+                  <rect x="40" y="188" width="160" height="250" fill="url(#crestSky)" />
+                  <rect x="200" y="188" width="160" height="250" fill="url(#crestGreen)" />
 
-                <!-- Shield base — quartered -->
-                <!-- Top-left: crimson -->
-                <rect
-                  x="10"
-                  y="10"
-                  width="130"
-                  height="130"
-                  clip-path="url(#shieldClip)"
-                  fill="#8b1a1a"
-                />
-                <!-- Top-right: white/silver -->
-                <rect
-                  x="140"
-                  y="10"
-                  width="130"
-                  height="130"
-                  clip-path="url(#shieldClip)"
-                  fill="#f0ebe0"
-                />
-                <!-- Bottom-left: white/silver -->
-                <rect
-                  x="10"
-                  y="140"
-                  width="130"
-                  height="200"
-                  clip-path="url(#shieldClip)"
-                  fill="#f0ebe0"
-                />
-                <!-- Bottom-right: forest green -->
-                <rect
-                  x="140"
-                  y="140"
-                  width="130"
-                  height="200"
-                  clip-path="url(#shieldClip)"
-                  fill="url(#greenGrad)"
-                />
+                  <rect x="40" y="178" width="320" height="20" fill="url(#crestGoldAcross)" />
+                  <rect x="190" y="26" width="20" height="410" fill="url(#crestGold)" />
+                  <rect x="40" y="178" width="320" height="1.5" fill="#6e5218" opacity="0.45" />
+                  <rect x="40" y="196.5" width="320" height="1.5" fill="#fff4d2" opacity="0.45" />
+                  <rect x="190" y="26" width="1.5" height="410" fill="#6e5218" opacity="0.4" />
+                  <rect x="208.5" y="26" width="1.5" height="410" fill="#fff4d2" opacity="0.35" />
 
-                <!-- Dividing cross (fimbriated gold) -->
-                <rect
-                  x="10"
-                  y="130"
-                  width="260"
-                  height="22"
-                  clip-path="url(#shieldClip)"
-                  fill="url(#goldGrad)"
-                />
-                <rect
-                  x="130"
-                  y="10"
-                  width="22"
-                  height="325"
-                  clip-path="url(#shieldClip)"
-                  fill="url(#goldGrad)"
-                />
+                  <!-- Cross of St. George -->
+                  <g>
+                    <rect x="108" y="58" width="18" height="92" rx="1" fill="#f7f1e4" />
+                    <rect x="74" y="94" width="86" height="18" rx="1" fill="#f7f1e4" />
+                    <rect x="113" y="63" width="4" height="82" fill="#ffffff" opacity="0.55" />
+                    <rect x="78" y="97" width="74" height="3.5" fill="#ffffff" opacity="0.4" />
+                  </g>
 
-                <!-- Top-left: Cross of St. George (white on crimson) -->
-                <rect
-                  x="60"
-                  y="30"
-                  width="10"
-                  height="70"
-                  fill="white"
-                  opacity="0.9"
-                />
-                <rect
-                  x="35"
-                  y="58"
-                  width="60"
-                  height="10"
-                  fill="white"
-                  opacity="0.9"
-                />
+                  <!-- Bound wheat sheaf, laid at 45 degrees -->
+                  <g transform="translate(276 118) rotate(-135)" stroke-linecap="round" stroke-linejoin="round">
+                    <g fill="none" stroke-width="3.15">
+                      <path d="M-44 -10 C-26 -16 -12 -4 0 -2.2 C12 -0.6 18 -8 24 -13" stroke="#8d6824" />
+                      <path d="M-46 -5 C-26 -9 -12 -2 0 -1 C12 0 20 -4 28 -7" stroke="#a88432" />
+                      <path d="M-48 -1 C-24 -3 -10 -0.4 0 0 C10 0.3 20 0 32 -1" stroke="#c9a14a" />
+                      <path d="M-46 4 C-26 8 -12 1.6 0 0.9 C12 0.2 20 4 28 7" stroke="#d4b15a" />
+                      <path d="M-44 10 C-26 15 -12 3.4 0 2 C12 0.6 18 8 24 13" stroke="#a88432" />
+                      <path d="M-40 -2 C-18 -4 -8 -0.2 0 -0.2 C8 0 16 1 22 0" stroke="#e2c36a" stroke-width="1.7" />
+                    </g>
 
-                <!-- Top-right: Wheat sheaf (gold on silver) -->
-                <!-- Stalks -->
-                <line
-                  x1="168"
-                  y1="120"
-                  x2="168"
-                  y2="60"
-                  stroke="#c9a84c"
-                  stroke-width="2.5"
-                />
-                <line
-                  x1="176"
-                  y1="120"
-                  x2="176"
-                  y2="58"
-                  stroke="#c9a84c"
-                  stroke-width="2.5"
-                />
-                <line
-                  x1="184"
-                  y1="120"
-                  x2="184"
-                  y2="60"
-                  stroke="#c9a84c"
-                  stroke-width="2.5"
-                />
-                <line
-                  x1="192"
-                  y1="120"
-                  x2="192"
-                  y2="58"
-                  stroke="#c9a84c"
-                  stroke-width="2.5"
-                />
-                <line
-                  x1="200"
-                  y1="120"
-                  x2="200"
-                  y2="60"
-                  stroke="#c9a84c"
-                  stroke-width="2.5"
-                />
-                <!-- Grain heads -->
-                <ellipse cx="168" cy="55" rx="4" ry="8" fill="#c9a84c" />
-                <ellipse cx="176" cy="52" rx="4" ry="9" fill="#c9a84c" />
-                <ellipse cx="184" cy="50" rx="4.5" ry="10" fill="#a07820" />
-                <ellipse cx="192" cy="52" rx="4" ry="9" fill="#c9a84c" />
-                <ellipse cx="200" cy="55" rx="4" ry="8" fill="#c9a84c" />
-                <!-- Binding tie -->
-                <ellipse
-                  cx="184"
-                  cy="97"
-                  rx="12"
-                  ry="4"
-                  fill="none"
-                  stroke="#8b1a1a"
-                  stroke-width="2"
-                />
+                    <g fill="#e6c878" stroke="#6e5218" stroke-width="0.45">
+                      <ellipse cx="-44" cy="-10" rx="1.7" ry="2.3" />
+                      <ellipse cx="-46" cy="-5" rx="1.7" ry="2.3" />
+                      <ellipse cx="-48" cy="-1" rx="1.8" ry="2.4" />
+                      <ellipse cx="-46" cy="4" rx="1.7" ry="2.3" />
+                      <ellipse cx="-44" cy="10" rx="1.7" ry="2.3" />
+                    </g>
 
-                <!-- Bottom-left: Mountain peaks (green on silver) -->
-                <polygon
-                  points="20,210 55,155 90,210"
-                  fill="#1a3a2a"
-                  opacity="0.7"
-                />
-                <polygon
-                  points="50,210 85,160 120,210"
-                  fill="#254d38"
-                  opacity="0.85"
-                />
-                <!-- Snow caps -->
-                <polygon
-                  points="50,170 55,155 60,170"
-                  fill="white"
-                  opacity="0.6"
-                />
-                <polygon
-                  points="80,173 85,160 90,173"
-                  fill="white"
-                  opacity="0.6"
-                />
+                    <!-- Ears: grains along a rachis, with awns -->
+                    <g transform="translate(24 -13) rotate(-24)">
+                      <g fill="none" stroke="#f4e2a4" stroke-width="0.7">
+                        <path d="M1 -1.4 L7 -6" /><path d="M5 -1.5 L11 -5.4" /><path d="M9 -1.2 L15 -4.4" />
+                        <path d="M1 1.4 L7 6" /><path d="M5 1.5 L11 5.4" /><path d="M9 1.2 L15 4.4" />
+                        <path d="M14 0 L20 -1.6" /><path d="M14 0 L20 1.6" />
+                      </g>
+                      <g fill="#e2c36a" stroke="#8d6824" stroke-width="0.35">
+                        <ellipse cx="0" cy="0" rx="2.5" ry="1.55" />
+                        <ellipse cx="4.2" cy="-1.55" rx="2.3" ry="1.4" transform="rotate(-16 4.2 -1.55)" />
+                        <ellipse cx="4.2" cy="1.55" rx="2.3" ry="1.4" transform="rotate(16 4.2 1.55)" />
+                        <ellipse cx="8.2" cy="-1.6" rx="2.15" ry="1.3" transform="rotate(-12 8.2 -1.6)" />
+                        <ellipse cx="8.2" cy="1.6" rx="2.15" ry="1.3" transform="rotate(12 8.2 1.6)" />
+                        <ellipse cx="12" cy="-1.15" rx="1.85" ry="1.15" transform="rotate(-10 12 -1.15)" />
+                        <ellipse cx="12" cy="1.15" rx="1.85" ry="1.15" transform="rotate(10 12 1.15)" />
+                        <ellipse cx="15.2" cy="0" rx="1.55" ry="1" />
+                      </g>
+                      <ellipse cx="4.2" cy="-1.55" rx="1" ry="0.45" fill="#fff1c2" transform="rotate(-16 4.2 -1.55)" />
+                    </g>
+                    <g transform="translate(28 -7) rotate(-12)">
+                      <g fill="none" stroke="#f4e2a4" stroke-width="0.7">
+                        <path d="M1 -1.5 L8 -6.4" /><path d="M5.4 -1.6 L12.4 -5.6" /><path d="M10 -1.2 L16.4 -4.6" />
+                        <path d="M1 1.5 L8 6.4" /><path d="M5.4 1.6 L12.4 5.6" /><path d="M10 1.2 L16.4 4.6" />
+                        <path d="M15.2 0 L22 -1.8" /><path d="M15.2 0 L22 1.8" />
+                      </g>
+                      <g fill="#efd48a" stroke="#8d6824" stroke-width="0.35">
+                        <ellipse cx="0" cy="0" rx="2.6" ry="1.6" />
+                        <ellipse cx="4.4" cy="-1.65" rx="2.45" ry="1.45" transform="rotate(-16 4.4 -1.65)" />
+                        <ellipse cx="4.4" cy="1.65" rx="2.45" ry="1.45" transform="rotate(16 4.4 1.65)" />
+                        <ellipse cx="8.6" cy="-1.7" rx="2.25" ry="1.35" transform="rotate(-12 8.6 -1.7)" />
+                        <ellipse cx="8.6" cy="1.7" rx="2.25" ry="1.35" transform="rotate(12 8.6 1.7)" />
+                        <ellipse cx="12.6" cy="-1.25" rx="2" ry="1.2" transform="rotate(-10 12.6 -1.25)" />
+                        <ellipse cx="12.6" cy="1.25" rx="2" ry="1.2" transform="rotate(10 12.6 1.25)" />
+                        <ellipse cx="16.2" cy="0" rx="1.7" ry="1.05" />
+                      </g>
+                      <ellipse cx="8.6" cy="-1.7" rx="1.05" ry="0.48" fill="#fff1c2" transform="rotate(-12 8.6 -1.7)" />
+                    </g>
+                    <g transform="translate(32 -1)">
+                      <g fill="none" stroke="#f4e2a4" stroke-width="0.75">
+                        <path d="M1 -1.6 L8.4 -7" /><path d="M6 -1.7 L13.2 -6" /><path d="M11 -1.3 L17.6 -5" /><path d="M15 -0.8 L21 -3.6" />
+                        <path d="M1 1.6 L8.4 7" /><path d="M6 1.7 L13.2 6" /><path d="M11 1.3 L17.6 5" /><path d="M15 0.8 L21 3.6" />
+                        <path d="M17.4 0 L24.5 -1.5" /><path d="M17.4 0 L24.5 1.5" />
+                      </g>
+                      <g fill="#f0d48a" stroke="#8d6824" stroke-width="0.35">
+                        <ellipse cx="0" cy="0" rx="2.8" ry="1.7" />
+                        <ellipse cx="4.6" cy="-1.75" rx="2.55" ry="1.5" transform="rotate(-16 4.6 -1.75)" />
+                        <ellipse cx="4.6" cy="1.75" rx="2.55" ry="1.5" transform="rotate(16 4.6 1.75)" />
+                        <ellipse cx="9" cy="-1.85" rx="2.4" ry="1.4" transform="rotate(-12 9 -1.85)" />
+                        <ellipse cx="9" cy="1.85" rx="2.4" ry="1.4" transform="rotate(12 9 1.85)" />
+                        <ellipse cx="13.2" cy="-1.4" rx="2.15" ry="1.25" transform="rotate(-10 13.2 -1.4)" />
+                        <ellipse cx="13.2" cy="1.4" rx="2.15" ry="1.25" transform="rotate(10 13.2 1.4)" />
+                        <ellipse cx="16.8" cy="-0.7" rx="1.8" ry="1.05" transform="rotate(-8 16.8 -0.7)" />
+                        <ellipse cx="16.8" cy="0.7" rx="1.8" ry="1.05" transform="rotate(8 16.8 0.7)" />
+                        <ellipse cx="19.6" cy="0" rx="1.45" ry="0.9" />
+                      </g>
+                      <ellipse cx="4.6" cy="-1.75" rx="1.15" ry="0.5" fill="#fff1c2" transform="rotate(-16 4.6 -1.75)" />
+                      <ellipse cx="13.2" cy="1.4" rx="0.95" ry="0.42" fill="#fff1c2" transform="rotate(10 13.2 1.4)" />
+                    </g>
+                    <g transform="translate(28 7) rotate(12)">
+                      <g fill="none" stroke="#f4e2a4" stroke-width="0.7">
+                        <path d="M1 -1.5 L8 -6.4" /><path d="M5.4 -1.6 L12.4 -5.6" /><path d="M10 -1.2 L16.4 -4.6" />
+                        <path d="M1 1.5 L8 6.4" /><path d="M5.4 1.6 L12.4 5.6" /><path d="M10 1.2 L16.4 4.6" />
+                        <path d="M15.2 0 L22 -1.8" /><path d="M15.2 0 L22 1.8" />
+                      </g>
+                      <g fill="#e2c36a" stroke="#8d6824" stroke-width="0.35">
+                        <ellipse cx="0" cy="0" rx="2.6" ry="1.6" />
+                        <ellipse cx="4.4" cy="-1.65" rx="2.45" ry="1.45" transform="rotate(-16 4.4 -1.65)" />
+                        <ellipse cx="4.4" cy="1.65" rx="2.45" ry="1.45" transform="rotate(16 4.4 1.65)" />
+                        <ellipse cx="8.6" cy="-1.7" rx="2.25" ry="1.35" transform="rotate(-12 8.6 -1.7)" />
+                        <ellipse cx="8.6" cy="1.7" rx="2.25" ry="1.35" transform="rotate(12 8.6 1.7)" />
+                        <ellipse cx="12.6" cy="-1.25" rx="2" ry="1.2" transform="rotate(-10 12.6 -1.25)" />
+                        <ellipse cx="12.6" cy="1.25" rx="2" ry="1.2" transform="rotate(10 12.6 1.25)" />
+                        <ellipse cx="16.2" cy="0" rx="1.7" ry="1.05" />
+                      </g>
+                      <ellipse cx="8.6" cy="1.7" rx="1.05" ry="0.48" fill="#fff1c2" transform="rotate(12 8.6 1.7)" />
+                    </g>
+                    <g transform="translate(24 13) rotate(24)">
+                      <g fill="none" stroke="#f4e2a4" stroke-width="0.7">
+                        <path d="M1 -1.4 L7 -6" /><path d="M5 -1.5 L11 -5.4" /><path d="M9 -1.2 L15 -4.4" />
+                        <path d="M1 1.4 L7 6" /><path d="M5 1.5 L11 5.4" /><path d="M9 1.2 L15 4.4" />
+                        <path d="M14 0 L20 -1.6" /><path d="M14 0 L20 1.6" />
+                      </g>
+                      <g fill="#efd48a" stroke="#8d6824" stroke-width="0.35">
+                        <ellipse cx="0" cy="0" rx="2.5" ry="1.55" />
+                        <ellipse cx="4.2" cy="-1.55" rx="2.3" ry="1.4" transform="rotate(-16 4.2 -1.55)" />
+                        <ellipse cx="4.2" cy="1.55" rx="2.3" ry="1.4" transform="rotate(16 4.2 1.55)" />
+                        <ellipse cx="8.2" cy="-1.6" rx="2.15" ry="1.3" transform="rotate(-12 8.2 -1.6)" />
+                        <ellipse cx="8.2" cy="1.6" rx="2.15" ry="1.3" transform="rotate(12 8.2 1.6)" />
+                        <ellipse cx="12" cy="-1.15" rx="1.85" ry="1.15" transform="rotate(-10 12 -1.15)" />
+                        <ellipse cx="12" cy="1.15" rx="1.85" ry="1.15" transform="rotate(10 12 1.15)" />
+                        <ellipse cx="15.2" cy="0" rx="1.55" ry="1" />
+                      </g>
+                      <ellipse cx="12" cy="-1.15" rx="0.9" ry="0.4" fill="#fff1c2" transform="rotate(-10 12 -1.15)" />
+                    </g>
 
-                <!-- Bottom-right: Star / compass rose (gold on green) -->
-                <g transform="translate(183, 235)">
-                  <circle
-                    cx="0"
-                    cy="0"
-                    r="22"
-                    fill="none"
-                    stroke="url(#goldGrad)"
-                    stroke-width="1.5"
-                    opacity="0.4"
-                  />
-                  <polygon
-                    points="0,-18 4,-4 18,0 4,4 0,18 -4,4 -18,0 -4,-4"
-                    fill="url(#goldGrad)"
-                    opacity="0.9"
-                  />
-                  <circle cx="0" cy="0" r="4" fill="#1a3a2a" />
-                  <circle cx="0" cy="0" r="2.5" fill="url(#goldGrad)" />
+                    <!-- Straw band cinched around the waist -->
+                    <ellipse cx="0" cy="0" rx="5.2" ry="10.2" fill="#6e5218" opacity="0.22" />
+                    <ellipse cx="0" cy="0" rx="4.2" ry="9.2" fill="none" stroke="#6e5218" stroke-width="4.2" />
+                    <ellipse cx="0" cy="0" rx="4.2" ry="9.2" fill="none" stroke="#e2c36a" stroke-width="2.3" />
+                    <ellipse cx="-0.8" cy="0" rx="3.5" ry="8.2" fill="none" stroke="#fff1c2" stroke-width="0.7" opacity="0.85" />
+                    <path d="M3.6 2.2 C8 4.2 9.2 8.4 5.4 10" fill="none" stroke="#a88432" stroke-width="1.6" />
+                    <path d="M4 -2.2 C7.6 -4.2 10.4 -1.6 9.2 1.6" fill="none" stroke="#c9a84c" stroke-width="1.35" />
+                  </g>
+
+                  <!-- Three Carpathian peaks, centered in the lower steel-blue quarter -->
+                  <g transform="translate(140 268)">
+                    <path d="M-36 32 L-16 -4 L-2 32 Z" fill="#163226" />
+                    <path d="M-14 32 L0 -34 L14 32 Z" fill="#1a3a2a" />
+                    <path d="M4 32 L18 -2 L36 32 Z" fill="#2f5d44" />
+                    <path d="M-36 32 L-16 -4 L-8 12 L-22 32 Z" fill="#0e2418" opacity="0.35" />
+                    <path d="M-14 32 L0 -34 L6 -8 L-2 32 Z" fill="#0e2418" opacity="0.28" />
+                    <path d="M-22 6 L-16 -4 L-10 8 Z" fill="#f7f3ea" />
+                    <path d="M-7 -16 L0 -34 L7 -14 Z" fill="#fffaf2" />
+                    <path d="M14 6 L18 -2 L23 8 Z" fill="#f4efe6" />
+                  </g>
+
+                  <!-- Navigator's star, centered in the lower green quarter -->
+                  <g transform="translate(268 270)">
+                    <circle r="29" fill="none" stroke="#e7cc80" stroke-width="1.2" opacity="0.55" />
+                    <circle r="20" fill="none" stroke="#e7cc80" stroke-width="0.7" opacity="0.35" />
+                    <polygon points="0,-34 5.2,-8 34,0 5.2,8 0,34 -5.2,8 -34,0 -5.2,-8" fill="url(#crestGold)" />
+                    <polygon points="-19,-19 -6,-5 0,-8 -5,-6" fill="#f4e2a4" />
+                    <polygon points="19,-19 6,-5 8,0 5,-6" fill="#f4e2a4" />
+                    <polygon points="19,19 6,5 0,8 5,6" fill="#a88432" />
+                    <polygon points="-19,19 -6,5 -8,0 -5,6" fill="#a88432" />
+                    <circle r="7" fill="#5c1010" />
+                    <circle r="3.4" fill="#f8e7b0" />
+                  </g>
+
+                  <ellipse cx="168" cy="78" rx="120" ry="46" fill="url(#crestSheen)" />
+                  <rect x="40" y="26" width="320" height="410" fill="url(#crestVignette)" />
                 </g>
 
-                <!-- Shield outline -->
                 <path
-                  d="M140 10 L270 10 L270 200 Q270 320 140 335 Q10 320 10 200 L10 10 Z"
+                  d="M200 26
+                     C268 26 332 38 348 52
+                     C358 60 360 74 360 88
+                     L360 186
+                     C360 250 330 330 200 428
+                     C70 330 40 250 40 186
+                     L40 88
+                     C40 74 42 60 52 52
+                     C68 38 132 26 200 26 Z"
                   fill="none"
-                  stroke="url(#goldGrad)"
-                  stroke-width="3.5"
+                  stroke="url(#crestGold)"
+                  stroke-width="7"
                 />
-                <!-- Inner border -->
                 <path
-                  d="M140 18 L262 18 L262 199 Q262 312 140 327 Q18 312 18 199 L18 18 Z"
+                  d="M200 36
+                     C260 36 320 48 336 62
+                     C344 68 346 78 346 90
+                     L346 184
+                     C346 242 318 318 200 412
+                     C82 318 54 242 54 184
+                     L54 90
+                     C54 78 56 68 64 62
+                     C80 48 140 36 200 36 Z"
                   fill="none"
-                  stroke="url(#goldGrad)"
-                  stroke-width="1"
-                  opacity="0.4"
+                  stroke="#f8e7b0"
+                  stroke-width="1.25"
+                  opacity="0.55"
                 />
               </svg>
+
             </div>
 
             <div class="crest-legend reveal" style="transition-delay: 0.28s">
               <h3>◈ Quarterly Division</h3>
               <p>
                 The shield is divided into four quarters — Polish crimson,
-                silver, silver, and Carpathian forest green — representing the
+                silver, steel-blue, and Carpathian forest green — representing the
                 dual Polish-Rusyn heritage of the name.
               </p>
 
@@ -1664,9 +1710,10 @@
 
               <h3>⛰ Mountain Peaks</h3>
               <p>
-                Three Carpathian peaks recall the Lemko homeland: the rugged
-                highlands of southeastern Poland where the Jorczak/Jurczak name
-                was carried for generations before emigration.
+                Three snow-capped Carpathian peaks stand on a steel-blue field.
+                They recall the Lemko homeland: the rugged highlands of
+                southeastern Poland where the Jorczak/Jurczak name was carried
+                for generations before emigration.
               </p>
 
               <h3>✦ Navigator's Star</h3>
@@ -1898,7 +1945,7 @@
 
     <script>
       // ── Build-time stamped date (updated via stamp-updated-date.js) ──
-      const BUILD_UPDATED_DATE = "July 21, 2026";
+      const BUILD_UPDATED_DATE = "December 5, 2026";
       document.getElementById("year").textContent = BUILD_UPDATED_DATE;
 
       // ── Scroll reveal ────────────────────────────────────────
