@@ -1501,32 +1501,127 @@
                     <rect x="78" y="97" width="74" height="3.5" fill="#ffffff" opacity="0.4" />
                   </g>
 
-                  <!-- Wheat sheaf -->
-                  <g transform="translate(280 108)" stroke-linecap="round">
-                    <g fill="none" stroke="#b8923a" stroke-width="2.1">
-                      <path d="M0 46 C-1 16 -36 2 -44 -8" />
-                      <path d="M0 46 C-1 14 -24 -4 -30 -24" />
-                      <path d="M0 46 C0 12 -12 -10 -14 -32" />
-                      <path d="M0 46 C0 10 0 -16 0 -40" />
-                      <path d="M0 46 C0 12 12 -10 14 -32" />
-                      <path d="M0 46 C1 14 24 -4 30 -24" />
-                      <path d="M0 46 C1 16 36 2 44 -8" />
+                  <!-- Bound wheat sheaf, laid at 45 degrees -->
+                  <g transform="translate(276 118) rotate(-135)" stroke-linecap="round" stroke-linejoin="round">
+                    <g fill="none" stroke-width="3.15">
+                      <path d="M-44 -10 C-26 -16 -12 -4 0 -2.2 C12 -0.6 18 -8 24 -13" stroke="#8d6824" />
+                      <path d="M-46 -5 C-26 -9 -12 -2 0 -1 C12 0 20 -4 28 -7" stroke="#a88432" />
+                      <path d="M-48 -1 C-24 -3 -10 -0.4 0 0 C10 0.3 20 0 32 -1" stroke="#c9a14a" />
+                      <path d="M-46 4 C-26 8 -12 1.6 0 0.9 C12 0.2 20 4 28 7" stroke="#d4b15a" />
+                      <path d="M-44 10 C-26 15 -12 3.4 0 2 C12 0.6 18 8 24 13" stroke="#a88432" />
+                      <path d="M-40 -2 C-18 -4 -8 -0.2 0 -0.2 C8 0 16 1 22 0" stroke="#e2c36a" stroke-width="1.7" />
                     </g>
-                    <g fill="#e2c36a" stroke="#8d6824" stroke-width="0.6">
-                      <ellipse cx="-42" cy="-16" rx="5" ry="12" transform="rotate(-32 -42 -16)" />
-                      <ellipse cx="-28" cy="-30" rx="5" ry="13" transform="rotate(-20 -28 -30)" />
-                      <ellipse cx="-13" cy="-40" rx="5" ry="14" transform="rotate(-8 -13 -40)" />
-                      <ellipse cx="0" cy="-48" rx="5.4" ry="15" />
-                      <ellipse cx="13" cy="-40" rx="5" ry="14" transform="rotate(8 13 -40)" />
-                      <ellipse cx="28" cy="-30" rx="5" ry="13" transform="rotate(20 28 -30)" />
-                      <ellipse cx="42" cy="-16" rx="5" ry="12" transform="rotate(32 42 -16)" />
-                      <ellipse cx="-36" cy="-8" rx="3.4" ry="8" transform="rotate(-28 -36 -8)" fill="#f3dd96" />
-                      <ellipse cx="0" cy="-34" rx="3.6" ry="9" fill="#f3dd96" />
-                      <ellipse cx="36" cy="-8" rx="3.4" ry="8" transform="rotate(28 36 -8)" fill="#f3dd96" />
+
+                    <g fill="#e6c878" stroke="#6e5218" stroke-width="0.45">
+                      <ellipse cx="-44" cy="-10" rx="1.7" ry="2.3" />
+                      <ellipse cx="-46" cy="-5" rx="1.7" ry="2.3" />
+                      <ellipse cx="-48" cy="-1" rx="1.8" ry="2.4" />
+                      <ellipse cx="-46" cy="4" rx="1.7" ry="2.3" />
+                      <ellipse cx="-44" cy="10" rx="1.7" ry="2.3" />
                     </g>
-                    <path d="M-20 34 Q0 48 20 34" fill="none" stroke="#8b1a1a" stroke-width="3.4" />
-                    <path d="M-20 34 Q-30 46 -24 58" fill="none" stroke="#8b1a1a" stroke-width="1.8" />
-                    <path d="M20 34 Q30 46 24 58" fill="none" stroke="#8b1a1a" stroke-width="1.8" />
+
+                    <!-- Ears: grains along a rachis, with awns -->
+                    <g transform="translate(24 -13) rotate(-24)">
+                      <g fill="none" stroke="#f4e2a4" stroke-width="0.7">
+                        <path d="M1 -1.4 L7 -6" /><path d="M5 -1.5 L11 -5.4" /><path d="M9 -1.2 L15 -4.4" />
+                        <path d="M1 1.4 L7 6" /><path d="M5 1.5 L11 5.4" /><path d="M9 1.2 L15 4.4" />
+                        <path d="M14 0 L20 -1.6" /><path d="M14 0 L20 1.6" />
+                      </g>
+                      <g fill="#e2c36a" stroke="#8d6824" stroke-width="0.35">
+                        <ellipse cx="0" cy="0" rx="2.5" ry="1.55" />
+                        <ellipse cx="4.2" cy="-1.55" rx="2.3" ry="1.4" transform="rotate(-16 4.2 -1.55)" />
+                        <ellipse cx="4.2" cy="1.55" rx="2.3" ry="1.4" transform="rotate(16 4.2 1.55)" />
+                        <ellipse cx="8.2" cy="-1.6" rx="2.15" ry="1.3" transform="rotate(-12 8.2 -1.6)" />
+                        <ellipse cx="8.2" cy="1.6" rx="2.15" ry="1.3" transform="rotate(12 8.2 1.6)" />
+                        <ellipse cx="12" cy="-1.15" rx="1.85" ry="1.15" transform="rotate(-10 12 -1.15)" />
+                        <ellipse cx="12" cy="1.15" rx="1.85" ry="1.15" transform="rotate(10 12 1.15)" />
+                        <ellipse cx="15.2" cy="0" rx="1.55" ry="1" />
+                      </g>
+                      <ellipse cx="4.2" cy="-1.55" rx="1" ry="0.45" fill="#fff1c2" transform="rotate(-16 4.2 -1.55)" />
+                    </g>
+                    <g transform="translate(28 -7) rotate(-12)">
+                      <g fill="none" stroke="#f4e2a4" stroke-width="0.7">
+                        <path d="M1 -1.5 L8 -6.4" /><path d="M5.4 -1.6 L12.4 -5.6" /><path d="M10 -1.2 L16.4 -4.6" />
+                        <path d="M1 1.5 L8 6.4" /><path d="M5.4 1.6 L12.4 5.6" /><path d="M10 1.2 L16.4 4.6" />
+                        <path d="M15.2 0 L22 -1.8" /><path d="M15.2 0 L22 1.8" />
+                      </g>
+                      <g fill="#efd48a" stroke="#8d6824" stroke-width="0.35">
+                        <ellipse cx="0" cy="0" rx="2.6" ry="1.6" />
+                        <ellipse cx="4.4" cy="-1.65" rx="2.45" ry="1.45" transform="rotate(-16 4.4 -1.65)" />
+                        <ellipse cx="4.4" cy="1.65" rx="2.45" ry="1.45" transform="rotate(16 4.4 1.65)" />
+                        <ellipse cx="8.6" cy="-1.7" rx="2.25" ry="1.35" transform="rotate(-12 8.6 -1.7)" />
+                        <ellipse cx="8.6" cy="1.7" rx="2.25" ry="1.35" transform="rotate(12 8.6 1.7)" />
+                        <ellipse cx="12.6" cy="-1.25" rx="2" ry="1.2" transform="rotate(-10 12.6 -1.25)" />
+                        <ellipse cx="12.6" cy="1.25" rx="2" ry="1.2" transform="rotate(10 12.6 1.25)" />
+                        <ellipse cx="16.2" cy="0" rx="1.7" ry="1.05" />
+                      </g>
+                      <ellipse cx="8.6" cy="-1.7" rx="1.05" ry="0.48" fill="#fff1c2" transform="rotate(-12 8.6 -1.7)" />
+                    </g>
+                    <g transform="translate(32 -1)">
+                      <g fill="none" stroke="#f4e2a4" stroke-width="0.75">
+                        <path d="M1 -1.6 L8.4 -7" /><path d="M6 -1.7 L13.2 -6" /><path d="M11 -1.3 L17.6 -5" /><path d="M15 -0.8 L21 -3.6" />
+                        <path d="M1 1.6 L8.4 7" /><path d="M6 1.7 L13.2 6" /><path d="M11 1.3 L17.6 5" /><path d="M15 0.8 L21 3.6" />
+                        <path d="M17.4 0 L24.5 -1.5" /><path d="M17.4 0 L24.5 1.5" />
+                      </g>
+                      <g fill="#f0d48a" stroke="#8d6824" stroke-width="0.35">
+                        <ellipse cx="0" cy="0" rx="2.8" ry="1.7" />
+                        <ellipse cx="4.6" cy="-1.75" rx="2.55" ry="1.5" transform="rotate(-16 4.6 -1.75)" />
+                        <ellipse cx="4.6" cy="1.75" rx="2.55" ry="1.5" transform="rotate(16 4.6 1.75)" />
+                        <ellipse cx="9" cy="-1.85" rx="2.4" ry="1.4" transform="rotate(-12 9 -1.85)" />
+                        <ellipse cx="9" cy="1.85" rx="2.4" ry="1.4" transform="rotate(12 9 1.85)" />
+                        <ellipse cx="13.2" cy="-1.4" rx="2.15" ry="1.25" transform="rotate(-10 13.2 -1.4)" />
+                        <ellipse cx="13.2" cy="1.4" rx="2.15" ry="1.25" transform="rotate(10 13.2 1.4)" />
+                        <ellipse cx="16.8" cy="-0.7" rx="1.8" ry="1.05" transform="rotate(-8 16.8 -0.7)" />
+                        <ellipse cx="16.8" cy="0.7" rx="1.8" ry="1.05" transform="rotate(8 16.8 0.7)" />
+                        <ellipse cx="19.6" cy="0" rx="1.45" ry="0.9" />
+                      </g>
+                      <ellipse cx="4.6" cy="-1.75" rx="1.15" ry="0.5" fill="#fff1c2" transform="rotate(-16 4.6 -1.75)" />
+                      <ellipse cx="13.2" cy="1.4" rx="0.95" ry="0.42" fill="#fff1c2" transform="rotate(10 13.2 1.4)" />
+                    </g>
+                    <g transform="translate(28 7) rotate(12)">
+                      <g fill="none" stroke="#f4e2a4" stroke-width="0.7">
+                        <path d="M1 -1.5 L8 -6.4" /><path d="M5.4 -1.6 L12.4 -5.6" /><path d="M10 -1.2 L16.4 -4.6" />
+                        <path d="M1 1.5 L8 6.4" /><path d="M5.4 1.6 L12.4 5.6" /><path d="M10 1.2 L16.4 4.6" />
+                        <path d="M15.2 0 L22 -1.8" /><path d="M15.2 0 L22 1.8" />
+                      </g>
+                      <g fill="#e2c36a" stroke="#8d6824" stroke-width="0.35">
+                        <ellipse cx="0" cy="0" rx="2.6" ry="1.6" />
+                        <ellipse cx="4.4" cy="-1.65" rx="2.45" ry="1.45" transform="rotate(-16 4.4 -1.65)" />
+                        <ellipse cx="4.4" cy="1.65" rx="2.45" ry="1.45" transform="rotate(16 4.4 1.65)" />
+                        <ellipse cx="8.6" cy="-1.7" rx="2.25" ry="1.35" transform="rotate(-12 8.6 -1.7)" />
+                        <ellipse cx="8.6" cy="1.7" rx="2.25" ry="1.35" transform="rotate(12 8.6 1.7)" />
+                        <ellipse cx="12.6" cy="-1.25" rx="2" ry="1.2" transform="rotate(-10 12.6 -1.25)" />
+                        <ellipse cx="12.6" cy="1.25" rx="2" ry="1.2" transform="rotate(10 12.6 1.25)" />
+                        <ellipse cx="16.2" cy="0" rx="1.7" ry="1.05" />
+                      </g>
+                      <ellipse cx="8.6" cy="1.7" rx="1.05" ry="0.48" fill="#fff1c2" transform="rotate(12 8.6 1.7)" />
+                    </g>
+                    <g transform="translate(24 13) rotate(24)">
+                      <g fill="none" stroke="#f4e2a4" stroke-width="0.7">
+                        <path d="M1 -1.4 L7 -6" /><path d="M5 -1.5 L11 -5.4" /><path d="M9 -1.2 L15 -4.4" />
+                        <path d="M1 1.4 L7 6" /><path d="M5 1.5 L11 5.4" /><path d="M9 1.2 L15 4.4" />
+                        <path d="M14 0 L20 -1.6" /><path d="M14 0 L20 1.6" />
+                      </g>
+                      <g fill="#efd48a" stroke="#8d6824" stroke-width="0.35">
+                        <ellipse cx="0" cy="0" rx="2.5" ry="1.55" />
+                        <ellipse cx="4.2" cy="-1.55" rx="2.3" ry="1.4" transform="rotate(-16 4.2 -1.55)" />
+                        <ellipse cx="4.2" cy="1.55" rx="2.3" ry="1.4" transform="rotate(16 4.2 1.55)" />
+                        <ellipse cx="8.2" cy="-1.6" rx="2.15" ry="1.3" transform="rotate(-12 8.2 -1.6)" />
+                        <ellipse cx="8.2" cy="1.6" rx="2.15" ry="1.3" transform="rotate(12 8.2 1.6)" />
+                        <ellipse cx="12" cy="-1.15" rx="1.85" ry="1.15" transform="rotate(-10 12 -1.15)" />
+                        <ellipse cx="12" cy="1.15" rx="1.85" ry="1.15" transform="rotate(10 12 1.15)" />
+                        <ellipse cx="15.2" cy="0" rx="1.55" ry="1" />
+                      </g>
+                      <ellipse cx="12" cy="-1.15" rx="0.9" ry="0.4" fill="#fff1c2" transform="rotate(-10 12 -1.15)" />
+                    </g>
+
+                    <!-- Straw band cinched around the waist -->
+                    <ellipse cx="0" cy="0" rx="5.2" ry="10.2" fill="#6e5218" opacity="0.22" />
+                    <ellipse cx="0" cy="0" rx="4.2" ry="9.2" fill="none" stroke="#6e5218" stroke-width="4.2" />
+                    <ellipse cx="0" cy="0" rx="4.2" ry="9.2" fill="none" stroke="#e2c36a" stroke-width="2.3" />
+                    <ellipse cx="-0.8" cy="0" rx="3.5" ry="8.2" fill="none" stroke="#fff1c2" stroke-width="0.7" opacity="0.85" />
+                    <path d="M3.6 2.2 C8 4.2 9.2 8.4 5.4 10" fill="none" stroke="#a88432" stroke-width="1.6" />
+                    <path d="M4 -2.2 C7.6 -4.2 10.4 -1.6 9.2 1.6" fill="none" stroke="#c9a84c" stroke-width="1.35" />
                   </g>
 
                   <!-- Three Carpathian peaks, centered in the lower steel-blue quarter -->
