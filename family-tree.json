@@ -81,8 +81,9 @@
     },
     {
       "id": "james-1937",
-      "name": "James E Jorczak",
+      "name": "James Edward Jorczak",
       "birth": "Jul 8, 1937",
+      "birthplace": "Chicago, Illinois",
       "death": "Feb 20, 2026",
       "location": "Goshen, Indiana",
       "bio": "Educator &amp; golf course operator",
@@ -210,6 +211,11 @@
       "death": "Oct 2, 1976",
       "location": "Holyoke, Massachusetts",
       "familySearchUrl": "https://www.familysearch.org/en/tree/person/details/L1BQ-JR6",
+      "gender": "m"
+    },
+    {
+      "id": "peter-wadas",
+      "name": "Peter Wadas",
       "gender": "m"
     },
     {
@@ -808,6 +814,18 @@
       "id": "stella-tetreault",
       "name": "Stella Jorczak",
       "maidenName": "Tetreault",
+      "birthplace": "Versailles, Connecticut",
+      "gender": "f"
+    },
+    {
+      "id": "george-tetreault",
+      "name": "George H Tetreault",
+      "gender": "m"
+    },
+    {
+      "id": "mary-jane-lucier",
+      "name": "Mary Jane Tetreault",
+      "maidenName": "Lucier",
       "gender": "f"
     },
     {
@@ -1028,11 +1046,12 @@
     {
       "id": "edward-1919",
       "name": "Edward Joseph Jorczak",
-      "birth": "1919",
-      "birthplace": "Illinois, United States",
+      "birth": "Sep 14, 1918",
+      "birthplace": "Chicago, Illinois",
       "death": "Aug 18, 2011",
       "location": "West Palm Beach, Florida",
-      "bio": "US military veteran",
+      "bio": "US Marine Corps, Pacific, World War II; Bassett Furniture sales manager",
+      "link": "https://www.dignitymemorial.com/obituaries/lake-worth-fl/edward-jorczak-4784153",
       "gender": "m"
     },
     {
@@ -1157,7 +1176,13 @@
       "death": "Jun 5, 2004",
       "location": "Memphis, Tennessee",
       "bio": "Lt. Cmdr. USN (ret.), aviator; Pan Am &amp; FedEx pilot",
+      "link": "https://www.legacy.com/us/obituaries/chicagotribune/name/rick-jorczak-obituary?id=2390305",
       "gender": "m"
+    },
+    {
+      "id": "eve-rj",
+      "name": "Eve Jorczak",
+      "gender": "f"
     },
     {
       "id": "teresa-rj",
@@ -1176,7 +1201,7 @@
     },
     {
       "id": "randal-j",
-      "name": "Randal Jorczak",
+      "name": "Randall Jorczak",
       "gender": "m"
     },
     {
@@ -1829,6 +1854,12 @@
       "spouseA": "sophie-kusek",
       "spouseB": "edward-kusek",
       "status": "married"
+    },
+    {
+      "id": "m-george-tetreault",
+      "spouseA": "george-tetreault",
+      "spouseB": "mary-jane-lucier",
+      "status": "married"
     }
   ],
   "parentage": [
@@ -2219,6 +2250,9 @@
     { "child": "linda-mayuski", "parents": ["louis-1916", "mary-laptus"] },
     { "child": "walter-anthony-1909", "parents": ["casimer-1874", "caroline-zielinski-1881"] },
     { "child": "rick-1951",     "parents": ["eugene-j", "imagene-p"] },
+    { "child": "eve-rj",        "parents": ["rick-1951", "teresa-rj"] },
+    { "child": "stella-tetreault", "parents": ["george-tetreault", "mary-jane-lucier"] },
+    { "child": "kate-wadas",    "parents": ["peter-wadas"] },
     { "child": "robert-je",     "parents": ["eugene-j", "imagene-p"] },
     { "child": "russell-j",     "parents": ["eugene-j", "imagene-p"] },
     { "child": "randal-j",      "parents": ["eugene-j", "imagene-p"] },

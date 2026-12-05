@@ -133,6 +133,10 @@ The tree renderer (`findRoots()`) uses a **two-pass algorithm**:
 
 ---
 
+## Footer date
+
+Any change to the public site updates the footer. Set `BUILD_UPDATED_DATE` in `index.html` to the calendar day of the change in America/New_York, written `Month D, YYYY`. Run `node stamp-updated-date.js` to write that date.
+
 ## Aesthetic
 
 - Deep forest green `#1a3a2a`, aged parchment `#f4ede0`, crimson `#8b1a1a`, antique gold `#c9a84c`, dark ink `#1c1409`
